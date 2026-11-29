@@ -118,6 +118,8 @@ The `reports` folder contains:
 - `delhi_duplicate_trip_investigation.csv` – investigation of duplicate trip IDs and their stop-times records.
 - `module1_dataset_understanding.md` – GTFS file descriptions and relationships.
 - `assumptions_and_limitations.md` – project assumptions and identified limitations.
+- `MODULE7_DASHBOARD_DOCUMENTATION.md` – describes the dashboard structure, data sources, and execution instructions.
+- `MODULE7_ASSUMPTIONS_AND_LIMITATIONS.md` – documents the assumptions and limitations of the dashboard, predictions, and simulated optimization.
 
 ## 9. Technologies Used
 
@@ -145,3 +147,27 @@ Module 1 established the foundation for the RouteRanker project by collecting an
 The datasets were organized city-wise, their structures and relationships were studied, and initial data quality checks were completed. The identified Delhi duplicate trip records have been documented for future preprocessing.
 
 These datasets will support the next stages of feature engineering, data analysis, and public transit route optimization.
+## Module 7: Streamlit Dashboard
+
+### Install dependencies
+From the project root directory, install the required packages:
+
+```bash
+pip install -r requirements.txt
+```
+
+### Run the dashboard
+
+From the project root directory, run:
+
+```bash
+streamlit run dashboard/app.py
+```
+
+The dashboard integrates the existing GTFS route data, clustering results, model predictions, and simulated optimization outputs.
+
+These are simulated optimization outputs. They are not confirmed service changes and have not been validated against real-world operating conditions.
+
+Model predictions estimate scheduled GTFS trip counts from route features. They do not predict passenger demand.
+Route merging and splitting scenarios have not been implemented or validated.
+The dashboard does not present merge or split recommendations as completed results.

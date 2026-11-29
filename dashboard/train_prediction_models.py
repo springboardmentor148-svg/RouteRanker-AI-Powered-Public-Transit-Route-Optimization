@@ -1,4 +1,5 @@
 from pathlib import Path
+import joblib
 
 import pandas as pd
 from sklearn.model_selection import train_test_split
@@ -125,6 +126,22 @@ xgb_predictions = xgb_model.predict(X_test)
 xgb_mae = mean_absolute_error(y_test, xgb_predictions)
 xgb_rmse = mean_squared_error(y_test, xgb_predictions) ** 0.5
 xgb_r2 = r2_score(y_test, xgb_predictions)
+# --------------------------------------------------
+# 6. SAVE TRAINED MODELS AND FEATURE COLUMNS
+# --------------------------------------------------
+
+models_path = MODULE7 / "trained_prediction_models.joblib"
+
+joblib.dump(
+    {
+        "random_forest": rf_model,
+        "xgboost": xgb_model,
+        "feature_columns": X.columns.tolist(),
+    },
+    models_path
+)
+
+print(f"Trained models saved to: {models_path}")
 
 
 # --------------------------------------------------
