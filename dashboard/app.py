@@ -1,17 +1,13 @@
 from pathlib import Path
 
 import pandas as pd
-import plotly.express as px
 import streamlit as st
-import os
+import plotly.express as px
+
 
 # --------------------------------------------------
 # 1. PROJECT CONFIGURATION
 # --------------------------------------------------
-
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-MODULE5 = PROJECT_ROOT / "data" / "processed" / "module5"
-MODULE6 = PROJECT_ROOT / "data" / "processed" / "module6"
 
 st.set_page_config(
     page_title="RouteRanker Dashboard",
@@ -19,267 +15,474 @@ st.set_page_config(
     layout="wide"
 )
 
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+MODULE2 = PROJECT_ROOT / "data" / "processed" / "module2"
+MODULE5 = PROJECT_ROOT / "data" / "processed" / "module5"
+MODULE6 = PROJECT_ROOT / "data" / "processed" / "module6"
+MODULE7 = PROJECT_ROOT / "data" / "processed" / "module7"
+
+
 # --------------------------------------------------
-# 2. LOAD DATA
+# 2. DATA LOADING HELPER
 # --------------------------------------------------
 
-@st.cache_data
-def load_data():
-    schedule = pd.read_csv(
-        MODULE6 / "module6_simulated_hourly_schedule.csv"
-    )
+def load_csv(file_path):
+    """Load a CSV file if it exists; otherwise return an empty DataFrame."""
+    if file_path.exists():
+        return pd.read_csv(file_path)
 
-    optimization = pd.read_csv(
-        MODULE6 / "module6_optimization_comparison.csv"
-    )
+    return pd.DataFrame()
 
-    module5_summary = pd.read_csv(
-        MODULE5 / "module5_summary.csv"
-    )
 
-    city_comparison = pd.read_csv(
-        MODULE6 / "module6_city_wise_comparison.csv"
-    )
-
-    return schedule, optimization, module5_summary, city_comparison
-
+# --------------------------------------------------
+# 3. DASHBOARD TITLE
+# --------------------------------------------------
 
 st.title("🚌 RouteRanker")
 st.subheader("AI-Powered Public Transit Route Optimization")
+
 st.write(
-    "An interactive dashboard for exploring transit routes, "
-    "machine learning results, and simulated schedule optimization."
+    "This dashboard presents processed GTFS route data, "
+    "clustering results, and simulated optimization outputs."
 )
 
-try:
-    schedule, optimization, module5_summary, city_comparison = load_data()
+st.info(
+    "Optimization results are simulated. They are not confirmed "
+    "real-world service changes or passenger-demand predictions."
+)
 
-except FileNotFoundError as error:
-    st.error(f"Required project data file not found: {error}")
-    st.info("Check that your Module 5 and Module 6 CSV files exist.")
-    st.stop()
+# --------------------------------------------------
+# 4. LOAD MODULE 2 ROUTE-PROFILE DATA
+# --------------------------------------------------
 
-# -----------------------------
-# 6. City filter
-# -----------------------------
-if "city" in schedule.columns:
-    cities = sorted(schedule["city"].dropna().unique())
+route_profile = load_csv(
+    MODULE2 / "all_cities_route_profile.csv"
+)
+
+
+# --------------------------------------------------
+# 5. PROJECT OVERVIEW
+# --------------------------------------------------
+
+st.header("Project Overview")
+
+if route_profile.empty:
+    st.warning(
+        "Route-profile data was not found. "
+        "Please check the Module 2 CSV filename."
+    )
+else:
+    total_routes = len(route_profile)
+
+    if "city" in route_profile.columns:
+        total_cities = route_profile["city"].nunique()
+    else:
+        total_cities = 0
+
+    if "trip_count" in route_profile.columns:
+        total_trips = route_profile["trip_count"].sum()
+    else:
+        total_trips = 0
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric("Route Records", f"{total_routes:,}")
+    col2.metric("Cities", f"{total_cities:,}")
+    col3.metric("Scheduled Trips", f"{total_trips:,.0f}")
+
+    # --------------------------------------------------
+# 6. DATASET OVERVIEW
+# --------------------------------------------------
+
+st.header("Dataset Overview")
+
+if not route_profile.empty:
+    st.write("Preview of the route-profile dataset")
+
+    st.dataframe(
+        route_profile.head(10),
+        use_container_width=True
+    )
+
+    st.subheader("Dataset Shape")
+    st.write(
+        f"Rows: {route_profile.shape[0]:,} | "
+        f"Columns: {route_profile.shape[1]:,}"
+    )
+
+    st.subheader("Column Names")
+    st.write(route_profile.columns.tolist())
+
+    # --------------------------------------------------
+# 7. MISSING VALUES SUMMARY
+# --------------------------------------------------
+
+st.subheader("Missing Values by Column")
+
+missing_values = route_profile.isnull().sum()
+
+missing_summary = pd.DataFrame({
+    "Column": missing_values.index,
+    "Missing Values": missing_values.values
+})
+
+st.dataframe(
+    missing_summary,
+    use_container_width=True,
+    hide_index=True
+)
+
+# --------------------------------------------------
+# 8. EXPLORATORY DATA ANALYSIS
+# --------------------------------------------------
+
+st.header("Exploratory Data Analysis")
+
+if not route_profile.empty:
+
+    # Route records by city
+    if "city" in route_profile.columns:
+        st.subheader("Route Records by City")
+
+        city_counts = (
+            route_profile["city"]
+            .value_counts()
+            .rename_axis("City")
+            .reset_index(name="Route Records")
+        )
+
+        city_chart = px.bar(
+            city_counts,
+            x="City",
+            y="Route Records",
+            title="Number of Route Records by City"
+        )
+
+        st.plotly_chart(city_chart, use_container_width=True)
+
+    # Trip-count distribution
+    if "trip_count" in route_profile.columns:
+        st.subheader("Trip-Count Distribution")
+
+        trip_data = route_profile.dropna(subset=["trip_count"])
+
+        trip_chart = px.histogram(
+            trip_data,
+            x="trip_count",
+            nbins=50,
+            title="Distribution of Scheduled Trips per Route"
+        )
+
+        st.plotly_chart(trip_chart, use_container_width=True)
+
+        # --------------------------------------------------
+# 9. LOAD MODULE 2 TIME-BASED DATA
+# --------------------------------------------------
+
+hourly_counts = load_csv(
+    MODULE2 / "all_cities_hourly_counts.csv"
+)
+
+time_period_counts = load_csv(
+    MODULE2 / "all_cities_time_period_counts.csv"
+)
+
+
+# --------------------------------------------------
+# 10. DISPLAY TIME-BASED DATA PREVIEWS
+# --------------------------------------------------
+
+st.header("Time-Based Analysis")
+
+if not hourly_counts.empty:
+    st.subheader("Hourly Trip Counts")
+    st.dataframe(
+        hourly_counts.head(10),
+        use_container_width=True
+    )
+else:
+    st.warning("Hourly-count data was not found.")
+
+if not time_period_counts.empty:
+    st.subheader("Departures by Time Period")
+    st.dataframe(
+        time_period_counts.head(10),
+        use_container_width=True
+    )
+else:
+    st.warning("Time-period data was not found.")
+
+    # --------------------------------------------------
+# 11. ROUTE ANALYSIS
+# --------------------------------------------------
+
+st.header("Route Analysis")
+
+if not route_profile.empty and "city" in route_profile.columns:
+
+    cities = ["All Cities"] + sorted(
+        route_profile["city"].dropna().unique().tolist()
+    )
 
     selected_city = st.selectbox(
-        "Select City",
-        ["All Cities"] + cities
+        "Select a city",
+        cities,
+        key="route_analysis_city"
     )
 
     if selected_city == "All Cities":
-        filtered = schedule.copy()
+        filtered_routes = route_profile
     else:
-        filtered = schedule[
-            schedule["city"] == selected_city
-        ].copy()
+        filtered_routes = route_profile[
+            route_profile["city"] == selected_city
+        ]
+
+    st.write(f"Route records: {len(filtered_routes):,}")
+
+    st.dataframe(
+        filtered_routes,
+        use_container_width=True,
+        hide_index=True
+    )
+
+    # --------------------------------------------------
+# 12. LOAD MODULE 5 CLUSTERING RESULTS
+# --------------------------------------------------
+
+route_cluster_details = load_csv(
+    MODULE5 / "module5_route_cluster_details.csv"
+)
+
+module5_summary = load_csv(
+    MODULE5 / "module5_summary.csv"
+)
+
+
+# --------------------------------------------------
+# 13. CLUSTERING ANALYSIS
+# --------------------------------------------------
+
+st.header("Clustering Analysis")
+
+if not module5_summary.empty:
+    st.subheader("Clustering Summary")
+    st.dataframe(
+        module5_summary,
+        use_container_width=True,
+        hide_index=True
+    )
 else:
-    st.error("City column is missing from schedule data.")
-    st.stop()
-# -----------------------------
-# 7. Key performance indicators
-# -----------------------------
-total_routes = (
-    filtered["route_key"].nunique()
-    if "route_key" in filtered.columns else 0
+    st.warning("Module 5 clustering summary was not found.")
+
+if not route_cluster_details.empty:
+    st.subheader("Route Clustering Details")
+    st.dataframe(
+        route_cluster_details.head(20),
+        use_container_width=True,
+        hide_index=True
+    )
+else:
+    st.warning("Module 5 route-cluster details were not found.")
+
+    # --------------------------------------------------
+# 12. LOAD MODULE 5 CLUSTERING RESULTS
+# --------------------------------------------------
+
+route_cluster_details = load_csv(
+    MODULE5 / "module5_route_cluster_details.csv"
 )
 
-original_trips = (
-    filtered["original_trip_count"].sum()
-    if "original_trip_count" in filtered.columns else 0
+module5_summary = load_csv(
+    MODULE5 / "module5_summary.csv"
 )
 
-simulated_trips = (
-    filtered["simulated_trip_count"].sum()
-    if "simulated_trip_count" in filtered.columns else 0
+
+# --------------------------------------------------
+# 13. CLUSTERING ANALYSIS
+# --------------------------------------------------
+
+st.header("Clustering Analysis")
+
+if not module5_summary.empty:
+    st.subheader("Clustering Summary")
+    st.dataframe(
+        module5_summary,
+        use_container_width=True,
+        hide_index=True
+    )
+else:
+    st.warning("Module 5 clustering summary was not found.")
+
+if not route_cluster_details.empty:
+    st.subheader("Route Clustering Details")
+    st.dataframe(
+        route_cluster_details.head(20),
+        use_container_width=True,
+        hide_index=True
+    )
+else:
+    st.warning("Module 5 route-cluster details were not found.")
+
+    # --------------------------------------------------
+# 14. CLUSTER DISTRIBUTION CHARTS
+# --------------------------------------------------
+
+if not route_cluster_details.empty:
+
+    for cluster_column in ["kmeans_cluster", "dbscan_cluster"]:
+
+        if cluster_column in route_cluster_details.columns:
+            st.subheader(
+                f"{cluster_column.replace('_', ' ').title()} Distribution"
+            )
+
+            cluster_counts = (
+                route_cluster_details[cluster_column]
+                .value_counts(dropna=False)
+                .rename_axis("Cluster")
+                .reset_index(name="Route Count")
+            )
+
+            cluster_counts["Cluster"] = (
+                cluster_counts["Cluster"].astype(str)
+            )
+
+            cluster_chart = px.bar(
+                cluster_counts,
+                x="Cluster",
+                y="Route Count",
+                title=f"Routes by {cluster_column.replace('_', ' ').title()}"
+            )
+
+            st.plotly_chart(
+                cluster_chart,
+                use_container_width=True
+            )
+
+            # --------------------------------------------------
+# 15. LOAD MODULE 6 OPTIMIZATION RESULTS
+# --------------------------------------------------
+
+optimization_comparison = load_csv(
+    MODULE6 / "module6_optimization_comparison.csv"
 )
 
-additional_trips = simulated_trips - original_trips
+city_comparison = load_csv(
+    MODULE6 / "module6_city_wise_comparison.csv"
+)
 
-col1, col2, col3, col4 = st.columns(4)
+optimization_candidates = load_csv(
+    MODULE6 / "module6_route_optimization_candidates.csv"
+)
 
-col1.metric("Routes", f"{total_routes:,}")
-col2.metric("Original Trips", f"{original_trips:,.0f}")
-col3.metric("Simulated Trips", f"{simulated_trips:,.0f}")
-col4.metric("Additional Trips", f"{additional_trips:,.0f}")
 
-st.divider()
+# --------------------------------------------------
+# 16. OPTIMIZATION ANALYSIS
+# --------------------------------------------------
 
-# -----------------------------
-# 8. Hourly schedule chart
-# -----------------------------
-st.header("Hourly Transit Schedule")
+st.header("Optimization Analysis")
 
-if "hour" in filtered.columns:
-    hourly = (
-        filtered.groupby("hour", as_index=False)
-        [["original_trip_count", "simulated_trip_count"]]
-        .sum()
+st.info(
+    "These are simulated optimization outputs. "
+    "They are not confirmed service changes and have not been "
+    "validated against real-world operating conditions."
+)
+
+if not optimization_comparison.empty:
+    st.subheader("Current vs. Simulated Optimization")
+
+    st.dataframe(
+        optimization_comparison.head(20),
+        use_container_width=True,
+        hide_index=True
+    )
+else:
+    st.warning("Optimization comparison data was not found.")
+
+if not city_comparison.empty:
+    st.subheader("Optimization Comparison by City")
+
+    st.dataframe(
+        city_comparison,
+        use_container_width=True,
+        hide_index=True
+    )
+else:
+    st.warning("City comparison data was not found.")
+
+if not optimization_candidates.empty:
+    st.subheader("Optimization Candidates")
+
+    st.dataframe(
+        optimization_candidates.head(20),
+        use_container_width=True,
+        hide_index=True
+    )
+else:
+    st.warning("Optimization candidates data was not found.")
+
+    # --------------------------------------------------
+# 17. ABOUT AND LIMITATIONS
+# --------------------------------------------------
+
+st.header("About RouteRanker")
+
+st.write(
+    "RouteRanker is a public-transit route analysis project using "
+    "GTFS schedule data from five cities: Bangalore, Delhi, Hyderabad, "
+    "Mumbai, and Pune."
+)
+
+st.subheader("Project Limitations")
+
+st.markdown("""
+- The analysis uses scheduled GTFS data, not live transit operations.
+- Trip counts are schedule-based and do not represent passenger demand.
+- The dashboard does not predict overcrowding.
+- Optimization outputs are simulated and are not confirmed service changes.
+- Any proposed changes require validation by transit operators before use.
+""")
+
+# --------------------------------------------------
+# 18. MODEL PREDICTIONS
+# --------------------------------------------------
+
+st.header("Model Predictions")
+
+st.write(
+    "Models estimate scheduled GTFS trip counts from route features. "
+    "They do not predict passenger demand."
+)
+
+metrics_path = MODULE7 / "model_prediction_metrics.csv"
+prediction_metrics = load_csv(metrics_path)
+
+if not prediction_metrics.empty:
+    st.subheader("Model Evaluation Metrics")
+
+    st.dataframe(
+        prediction_metrics,
+        use_container_width=True,
+        hide_index=True
     )
 
-    chart_data = hourly.melt(
-        id_vars="hour",
-        value_vars=[
-            "original_trip_count",
-            "simulated_trip_count"
-        ],
-        var_name="Schedule",
-        value_name="Trips"
-    )
+    st.subheader("Model Error Comparison")
 
-    fig = px.line(
-        chart_data,
-        x="hour",
-        y="Trips",
-        color="Schedule",
-        markers=True,
-        title="Original vs Simulated Hourly Trips"
-    )
-
-    st.plotly_chart(fig,width="stretch") 
-
-# -----------------------------
-#
-# -----------------------------
-# 9. City-wise comparison
-# -----------------------------
-st.header("City-wise Transit Comparison")
-
-if "city" in schedule.columns:
-
-    city_data = schedule.groupby("city")[[
-        "original_trip_count",
-        "simulated_trip_count"
-    ]].sum().reset_index()
-
-    fig = px.bar(
-        city_data,
-        x="city",
-        y=["original_trip_count", "simulated_trip_count"],
+    error_chart = px.bar(
+        prediction_metrics,
+        x="model",
+        y=["MAE", "RMSE"],
         barmode="group",
-        title="Original vs Simulated Trips by City"
+        title="MAE and RMSE by Model"
     )
 
-    st.plotly_chart(fig, width="stretch")
-
-
-# -----------------------------
-# 10. Machine learning results
-# -----------------------------
-
-
-# -----------------------------
-# 10. Machine Learning Results
-# -----------------------------
-st.header("Machine Learning Results")
-
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
-clusters_path = os.path.join(
-    ROOT,
-    "data",
-    "processed",
-    "module5",
-    "module5_route_features_with_clusters.csv"
-)
-
-if os.path.exists(clusters_path):
-    clusters = pd.read_csv(clusters_path)
-
-    st.success("Module 5 clustering data loaded successfully!")
-    st.write("Dataset shape:", clusters.shape)
-
-    # K-Means chart
-    if "kmeans_cluster" in clusters.columns:
-        st.subheader("K-Means Cluster Distribution")
-
-        kmeans_data = (
-            clusters["kmeans_cluster"]
-            .value_counts()
-            .sort_index()
-            .reset_index()
-        )
-        kmeans_data.columns = ["Cluster", "Routes"]
-
-        fig = px.bar(
-            kmeans_data,
-            x="Cluster",
-            y="Routes",
-            text="Routes",
-            title="K-Means Cluster Distribution"
-        )
-
-        st.plotly_chart(fig, width="stretch")
-
-    # DBSCAN chart
-    if "dbscan_cluster" in clusters.columns:
-        st.subheader("DBSCAN Cluster Distribution")
-
-        dbscan_data = (
-            clusters["dbscan_cluster"]
-            .value_counts()
-            .sort_index()
-            .reset_index()
-        )
-        dbscan_data.columns = ["Cluster", "Routes"]
-
-        fig = px.bar(
-            dbscan_data,
-            x="Cluster",
-            y="Routes",
-            text="Routes",
-            title="DBSCAN Cluster Distribution"
-        )
-
-        st.plotly_chart(fig, width="stretch")
-
+    st.plotly_chart(
+        error_chart,
+        use_container_width=True
+    )
 else:
-    st.error("Module 5 clustering dataset not found!")
-
-    
-
-# -----------------------------
-# 11. Optimization comparison
-# -----------------------------
-st.header("Optimization Summary")
-
-if not optimization.empty:
-    st.dataframe(optimization, width="stretch")
-else:
-    st.info("Optimization comparison data is unavailable.")
-
-# -----------------------------
-# 12. Route schedule table
-# -----------------------------
-st.header("Route Schedule Details")
-
-# Show city-wise schedule counts
-st.subheader("City-wise Schedule Records")
-
-city_counts = filtered["city"].value_counts().reset_index()
-city_counts.columns = ["City", "Number of Records"]
-
-st.dataframe(city_counts, width="stretch")
-
-# Display schedule records from all cities
-st.subheader("Schedule Sample")
-
-if selected_city == "All Cities":
-    display_schedule = filtered.groupby(
-        "city", group_keys=False
-    ).head(20)
-else:
-    display_schedule = filtered.head(100)
-
-st.dataframe(display_schedule, width="stretch")
-
-# -----------------------------
-# 13. Footer
-# -----------------------------
-st.divider()
-st.caption(
-    "RouteRanker | AI-Powered Public Transit Route Optimization"
-)
+    st.info(
+        "Prediction metrics are not available yet. "
+        "Run the model-training script to generate them."
+    )
