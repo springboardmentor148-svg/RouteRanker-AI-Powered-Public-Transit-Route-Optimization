@@ -367,3 +367,250 @@ RouteRanker demonstrates how GTFS data analysis, machine learning, and interacti
 
 
 **Project Title:** RouteRanker – AI-Powered Public Transit Route Analysis and Optimization
+
+---
+
+# 13. Milestone-wise Implementation and Outcomes
+
+This section explains the work completed across the four project milestones, including the technologies, methods, and outputs.
+
+## Milestone 1 – Data Collection and Feature Engineering (Weeks 1–2)
+
+### Objective
+Collect public transit GTFS data, understand its structure, validate the data, and create route-level features for analysis.
+
+### Implementation
+
+- Collected GTFS datasets from Mobility Database India for Ahmedabad, Chennai, Hyderabad, Mumbai, and Pune.
+- Converted GTFS files into CSV format for easier processing.
+- Worked with GTFS files such as routes, trips, stops, stop_times, and calendar information where available.
+- Validated relationships between routes, trips, stops, and stop times.
+- Checked missing values, duplicate records, and invalid schedule sequences.
+- Created route-level features such as scheduled trip count, stop count, operating days, service hours, and estimated straight-line route distance.
+
+### Technologies and Methods
+
+- Python
+- Pandas and NumPy
+- GTFS data format
+- Data cleaning and validation
+- Route-level feature engineering
+
+### Outputs Obtained
+
+- Converted and validated GTFS datasets.
+- Route-level feature dataset for further analysis.
+- No unmatched relationships were reported in the GTFS validation checks.
+- Duplicate records and invalid stop-time sequences were checked during validation.
+
+### Milestone 1 Result
+
+The collected and validated GTFS data was transformed into structured route-level information that could be used for exploratory analysis and machine learning.
+
+## Milestone 2 – Exploratory Data Analysis and Data Processing (Weeks 3–4)
+
+### Objective
+Understand route and schedule patterns, identify useful features, and prepare datasets for machine learning.
+
+### Implementation
+
+- Analyzed route counts, scheduled trip counts, stop counts, and service characteristics across the five cities.
+- Examined hourly scheduled-trip patterns.
+- Generated charts to understand the distribution of route features.
+- Studied relationships between numerical features using correlation analysis.
+- Prepared numerical and categorical features for machine learning.
+- Applied preprocessing techniques and generated the processed route dataset.
+- Removed routes that did not have usable trip information for the selected analysis.
+
+### Technologies and Methods
+
+- Python
+- Pandas and NumPy
+- Matplotlib and Seaborn
+- Exploratory Data Analysis (EDA)
+- Correlation analysis
+- Feature preprocessing and transformation
+
+### Outputs Obtained
+
+- Route analysis dataset containing 8,322 rows and 20 columns before final preprocessing.
+- Final processed dataset containing 7,312 routes and 20 columns.
+- EDA visualizations, including hourly trip patterns, feature distributions, correlation heatmaps, and route-related charts.
+- Preprocessing outputs used in subsequent machine learning modules.
+
+### Milestone 2 Result
+
+The project produced a processed dataset containing 7,312 usable route records from five cities. The dataset was prepared for clustering and classification.
+
+## Milestone 3 – Model Selection, Training, Inference and Route Optimization (Weeks 5–6)
+
+### Objective
+Apply machine learning algorithms to study route patterns, classify available route categories, and examine hypothetical schedule optimization scenarios.
+
+### Implementation
+
+**Clustering**
+
+- Applied K-Means clustering to group routes based on their features.
+- Used the elbow method and silhouette evaluation to examine clustering performance.
+- Applied DBSCAN to identify dense groups and noise points.
+- Compared clustering evaluation metrics.
+
+**Classification**
+
+- Trained Random Forest and XGBoost classification models.
+- Used the available Chennai classification dataset containing 4,721 records.
+- Evaluated the models using classification metrics such as accuracy and F1 score.
+
+**Inference and Scenario Analysis**
+
+- Applied trained model outputs to the available route dataset.
+- Examined hypothetical schedule modification scenarios.
+- Compared original scheduled trip counts with simulated trip counts.
+- Generated route-level and city-level comparison outputs.
+
+### Technologies and Methods
+
+- Python
+- Scikit-learn
+- XGBoost
+- K-Means
+- DBSCAN
+- Random Forest
+- Classification evaluation
+- Model inference and hypothetical scenario simulation
+
+### Outputs Obtained
+
+- K-Means model with four clusters.
+- DBSCAN model using eps = 0.3 and min_samples = 10.
+- K-Means silhouette score: approximately 0.8654.
+- DBSCAN silhouette score: approximately 0.8663.
+- Classification dataset: 4,721 records.
+- Random Forest accuracy: approximately 99.58%.
+- XGBoost accuracy: approximately 99.58%.
+- Random Forest F1 score: approximately 99.24%.
+- XGBoost F1 score: approximately 99.25%.
+
+The classification evaluation represents the available Chennai dataset and should not be interpreted as proof of equivalent performance across all five cities.
+
+### Hypothetical Optimization Result
+
+| Measurement | Result |
+|---|---:|
+| Original scheduled trips | 216,854 |
+| Simulated scheduled trips | 216,514 |
+| Simulated trip reduction | 340 |
+| Reduction percentage | Approximately 0.157% |
+| Routes with simulated reductions | 2 |
+
+The two route-level reductions occurred in Hyderabad. These are outputs of a hypothetical schedule simulation, not actual changes made by a public transport operator.
+
+### Milestone 3 Result
+
+The project produced clustering and classification outputs and demonstrated a basic schedule-based scenario comparison. The results help study route patterns but require operational and real-world validation before implementation.
+
+## Milestone 4 – Visualization, Dashboard and Final Documentation (Weeks 7–8)
+
+### Objective
+Develop an interactive dashboard to present project data, analysis, machine learning outputs, and hypothetical optimization results.
+
+### Implementation
+
+- Developed an interactive dashboard using Streamlit.
+- Integrated processed datasets and generated model outputs.
+- Created nine dashboard pages for presenting different parts of the project.
+- Added visualizations, data summaries, filters, and result comparisons.
+- Prepared project documentation, installation instructions, and project structure details.
+- Captured screenshots of the completed dashboard for final evidence.
+
+### Technologies and Methods
+
+- Python
+- Streamlit
+- Pandas and NumPy
+- Matplotlib and Seaborn
+- Scikit-learn
+- XGBoost
+- CSV-based data integration
+- Interactive dashboard development
+
+### Dashboard Pages
+
+1. Home
+2. Dataset Overview
+3. Exploratory Data Analysis
+4. Route Analysis
+5. Clustering Results
+6. Model Predictions
+7. Route Optimization
+8. Metrics Comparison
+9. About
+
+### Main Dashboard Outputs
+
+| KPI | Value |
+|---|---:|
+| Total routes | 7,312 |
+| Cities covered | 5 |
+| Original scheduled trips | 216,854 |
+| K-Means clusters | 4 |
+| DBSCAN clusters | 4 |
+| Routes with simulated reductions | 2 |
+| Simulated trips reduced | 340 |
+
+### Milestone 4 Result
+
+The Streamlit dashboard was launched successfully, and all nine pages were opened and checked. Screenshots were saved in the `reports/screenshots/` folder as project evidence.
+
+---
+
+# 14. Testing and Verification Evidence
+
+The following checks were performed during final project verification.
+
+| Test | Result |
+|---|---|
+| Git working-tree check before final evidence collection | Passed |
+| Dashboard Python compilation | Passed |
+| Dashboard CSV loading | Passed |
+| Dashboard KPI output validation | Passed |
+| City-wise trip output validation | Passed |
+| Simulated route output validation | Passed |
+| Streamlit dashboard startup | Passed |
+| Opening all nine dashboard pages | Passed |
+| Dashboard screenshot collection | Completed |
+| Machine learning pickle loading | Blocked by Windows Code Integrity policy |
+
+### Environment Note
+
+During the final model-loading test, Windows Code Integrity blocked certain scikit-learn compiled Python files. This is an operating-system security restriction in the current environment. The model-loading test could therefore not be completed on this machine. The restriction was not bypassed or disabled.
+
+The dashboard startup and page checks were completed separately and succeeded. Successful dashboard navigation should not be interpreted as confirmation that every saved model file was independently loaded and tested.
+
+### Dashboard Screenshots
+
+The following screenshots are stored in `reports/screenshots/`:
+
+1. ![Dashboard Overview](screenshots/01_dashboard_overview.png)
+2. ![Dashboard Page](screenshots/02_page2_top.png)
+3. ![Data Validation](screenshots/03_data_validation.png)
+4. ![Route Analysis](screenshots/04_route_analysis.png)
+5. ![Clustering Analysis](screenshots/05_clustering_analysis.png)
+6. ![Classification Analysis](screenshots/06_classification_analysis.png)
+7. ![Route Optimization](screenshots/07_route_optimization.png)
+8. ![Scenario Comparison](screenshots/08_scenario_comparison.png)
+9. ![Project Summary](screenshots/09_project_summary.png)
+
+---
+
+# 15. Overall Project Completion
+
+RouteRanker was developed through four milestones, from GTFS data collection and feature engineering to machine learning, hypothetical schedule analysis, and interactive dashboard development.
+
+The implemented project uses GTFS schedule information from five Indian cities. It provides route-level analysis, clustering, classification, and hypothetical schedule comparisons through a Streamlit dashboard.
+
+The original proposal included passenger usage analysis and overcrowding-related insights. However, actual passenger-count data was not available in the selected datasets. Therefore, the implemented analysis is based on scheduled service information and should not be treated as actual passenger occupancy or ridership measurement.
+
+The project is a research and demonstration prototype. Real-world deployment would require passenger-count data, operational constraints, transport-authority validation, and further testing.
+
