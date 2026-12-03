@@ -36,6 +36,21 @@ def safe_float(val: object, default: float = 0.0) -> float:
     except (TypeError, ValueError):
         return default
 
+PAGE_ITEMS: list[tuple[str, str]] = [
+    ("home", "Home"),
+    ("dataset_overview", "Dataset Overview"),
+    ("eda", "EDA"),
+    ("route_analysis", "Route Analysis"),
+    ("clustering", "Clustering Results"),
+    ("predictions", "Model Predictions"),
+    ("optimization", "Route Optimization"),
+    ("metrics_comparison", "Metrics Comparison"),
+    ("about", "About"),
+]
+
+PAGE_KEYS: list[str] = [k for k, _ in PAGE_ITEMS]
+PAGE_LABELS: dict[str, str] = dict(PAGE_ITEMS)
+
 PAGE_ICONS: dict[str, str] = {
     "Home": "🏠",
     "Dataset Overview": "🗂️",
@@ -80,26 +95,39 @@ def save_persisted_widget(persist_key: str, widget_key: str) -> None:
         st.session_state[persist_key] = val
 
 
-def nav_label(page_name: str) -> str:
-    """Return consistent icon-prefixed sidebar label for a page key."""
-    icon = PAGE_ICONS.get(page_name, "")
-    return f"{icon}  {page_name}" if icon else page_name
+def resolve_page_key(page_ref: object) -> str:
+    """Resolve an internal page key, display label, or legacy emoji label to a canonical page key."""
+    text = safe_str(page_ref, "")
+    if not text:
+        return "home"
+    if text in PAGE_LABELS:
+        return text
+    lower = text.lower()
+    for key, label in PAGE_ITEMS:
+        icon = PAGE_ICONS.get(label, "")
+        if lower == label.lower() or (icon and text == f"{icon}  {label}") or lower.endswith(label.lower()):
+            return key
+    return "home"
+
+
+def nav_label(page_ref: str) -> str:
+    """Return the plain text sidebar navigation label (no emoji) for a page key or title."""
+    key = resolve_page_key(page_ref)
+    return PAGE_LABELS.get(key, "Home")
 
 
 def page_from_nav_label(label: str) -> str:
-    """Resolve an icon-prefixed sidebar label back to its canonical page key."""
-    for p in PAGE_ICONS:
-        if nav_label(p) == label or p == label:
-            return p
-    return "Home"
+    """Resolve any sidebar label or key back to its canonical display title."""
+    return PAGE_LABELS[resolve_page_key(label)]
 
 
-def navigate_to(page_name: str, toast_msg: str | None = None) -> None:
-    """Switch the synced sidebar navigation page safely from a button callback."""
-    if page_name in PAGE_ICONS:
-        st.session_state["nav_page"] = nav_label(page_name)
-        if toast_msg:
-            st.toast(toast_msg, icon=PAGE_ICONS[page_name])
+def navigate_to(page_ref: str, toast_msg: str | None = None) -> None:
+    """Switch the synced sidebar navigation page key safely from a button callback."""
+    key = resolve_page_key(page_ref)
+    st.session_state["nav_page"] = key
+    if toast_msg:
+        label = PAGE_LABELS[key]
+        st.toast(toast_msg, icon=PAGE_ICONS.get(label))
 
 
 def render_sidebar_brand() -> None:

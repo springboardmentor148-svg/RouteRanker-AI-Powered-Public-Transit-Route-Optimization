@@ -45,17 +45,19 @@ from modules.styles import inject_neumorphic_css
 from modules.ui_components import (
     PAGE_DESCRIPTIONS,
     PAGE_ICONS,
+    PAGE_KEYS,
+    PAGE_LABELS,
     SHARED_SCOPE_OPTIONS,
     init_widget_from_persisted,
     nav_label,
     navigate_to,
     neumorphic_card,
-    page_from_nav_label,
     render_empty_state,
     render_how_to_read,
     render_quick_tour_expander,
     render_route_detail_card,
     render_sidebar_brand,
+    resolve_page_key,
     save_persisted_widget,
     section_header,
 )
@@ -163,7 +165,7 @@ def _render_home_page() -> None:
             "Open Dataset Overview →",
             key="home_kpi_btn_overview",
             on_click=navigate_to,
-            args=("Dataset Overview", "Opened Dataset Overview"),
+            args=("dataset_overview", "Opened Dataset Overview"),
             help="Jump to Dataset Overview to inspect schemas, filters, and GTFS sources.",
         )
 
@@ -179,7 +181,7 @@ def _render_home_page() -> None:
             "Explore EDA →",
             key="home_kpi_btn_eda",
             on_click=navigate_to,
-            args=("EDA", "Opened Exploratory Data Analysis"),
+            args=("eda", "Opened Exploratory Data Analysis"),
             help="Jump to EDA distributions, hourly profiles, and correlations.",
         )
 
@@ -195,7 +197,7 @@ def _render_home_page() -> None:
             "Open Clustering & Inference →",
             key="home_kpi_btn_cluster",
             on_click=navigate_to,
-            args=("Clustering Results", "Opened Clustering Results"),
+            args=("clustering", "Opened Clustering Results"),
             help="Jump to Clustering Results for K-Means, DBSCAN, and Chennai overlays.",
         )
 
@@ -211,7 +213,7 @@ def _render_home_page() -> None:
             "Open Route Analysis →",
             key="home_kpi_btn_routes",
             on_click=navigate_to,
-            args=("Route Analysis", "Opened Route Analysis"),
+            args=("route_analysis", "Opened Route Analysis"),
             help="Jump to searchable routes and hourly departure curves.",
         )
 
@@ -226,9 +228,10 @@ def _render_home_page() -> None:
     )
 
     st.subheader("Quick Actions")
-    qa_pages = [p for p in PAGES if p != "Home"]
+    qa_keys = [k for k in PAGE_KEYS if k != "home"]
     qa_cols = st.columns(4)
-    for idx, p_name in enumerate(qa_pages):
+    for idx, p_key in enumerate(qa_keys):
+        p_name = PAGE_LABELS[p_key]
         with qa_cols[idx % 4]:
             icon = PAGE_ICONS[p_name]
             desc = PAGE_DESCRIPTIONS[p_name]
@@ -241,9 +244,9 @@ def _render_home_page() -> None:
             )
             st.button(
                 f"Open {p_name}",
-                key=f"home_qa_{p_name}",
+                key=f"home_qa_{p_key}",
                 on_click=navigate_to,
-                args=(p_name, f"Navigated to {p_name}"),
+                args=(p_key, f"Navigated to {p_name}"),
                 help=f"Open the {p_name} dashboard page.",
             )
 
@@ -1813,16 +1816,16 @@ def main() -> None:
 
     with st.sidebar:
         render_sidebar_brand()
-        nav_options = [nav_label(p) for p in PAGES]
-        if "nav_page" not in st.session_state or st.session_state["nav_page"] not in nav_options:
-            st.session_state["nav_page"] = nav_options[0]
-        selected_label = st.radio(
+        if "nav_page" not in st.session_state or st.session_state["nav_page"] not in PAGE_KEYS:
+            st.session_state["nav_page"] = resolve_page_key(st.session_state.get("nav_page"))
+        selected_key = st.radio(
             "Navigation",
-            nav_options,
+            options=PAGE_KEYS,
+            format_func=nav_label,
             key="nav_page",
             help="Navigate across the 9 dashboard sections.",
         )
-        selected_page = page_from_nav_label(str(selected_label))
+        selected_page = resolve_page_key(selected_key)
         st.divider()
         st.markdown(
             f"<div class='rr-card' style='padding:12px 14px;'>"
@@ -1838,15 +1841,15 @@ def main() -> None:
     render_provenance_legend()
 
     routes = {
-        "Home": _render_home_page,
-        "Dataset Overview": _render_dataset_overview_page,
-        "EDA": _render_eda_page,
-        "Route Analysis": render_route_analysis_page,
-        "Clustering Results": render_clustering_page,
-        "Model Predictions": render_predictions_page,
-        "Route Optimization": render_optimization_page,
-        "Metrics Comparison": _render_metrics_comparison_page,
-        "About": _render_about_page,
+        "home": _render_home_page,
+        "dataset_overview": _render_dataset_overview_page,
+        "eda": _render_eda_page,
+        "route_analysis": render_route_analysis_page,
+        "clustering": render_clustering_page,
+        "predictions": render_predictions_page,
+        "optimization": render_optimization_page,
+        "metrics_comparison": _render_metrics_comparison_page,
+        "about": _render_about_page,
     }
     with st.spinner("Loading RouteRanker view..."):
         routes[selected_page]()

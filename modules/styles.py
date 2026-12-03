@@ -210,11 +210,14 @@ section[data-testid="stSidebar"] [data-testid="stRadio"] label[data-testid="stRa
   background-color: var(--rr-surface) !important;
   border-radius: var(--rr-radius-sm) !important;
   padding: 8px 12px !important;
+  border-left: 4px solid transparent !important;
   box-shadow: var(--rr-raised-sm) !important;
   color: var(--rr-text) !important;
   transition: box-shadow 170ms ease, transform 170ms ease, color 170ms ease;
   margin: 0 !important;
   width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
   cursor: pointer !important;
 }}
 
