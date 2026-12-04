@@ -1,0 +1,9 @@
+city,issue,service_id,start_date,end_date,trip_rows,impact_status,audit_date
+CHENNAI,Calendar expired before audit date,CMRL-WD,20210420,20211231,625,Affects trip records,2026-10-28
+CHENNAI,Suspiciously distant calendar end date,SRR-service_1111111,20250806,21700820,384,Affects trip records,2026-10-28
+CHENNAI,Suspiciously distant calendar end date,SRR-service_1111110,20250908,21700820,199,Affects trip records,2026-10-28
+CHENNAI,Suspiciously distant calendar end date,SRR-service_0000001,20250908,21700820,180,Affects trip records,2026-10-28
+CHENNAI,Suspiciously distant calendar end date,SRR-service_1111101,20250908,21700820,0,No matching trip records,2026-10-28
+CHENNAI,Suspiciously distant calendar end date,SRR-service_0000010,20250908,21700820,0,No matching trip records,2026-10-28
+DEHLI,Calendar expired before audit date,1,20220101,20240101,78515,Affects trip records,2026-10-28
+KOCHI,Calendar expired before audit date,Mo-Su,20220926,20230325,933,Affects trip records,2026-10-28

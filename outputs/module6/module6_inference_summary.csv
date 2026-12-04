@@ -1,0 +1,13 @@
+model,category,route_count
+XGBoost,Medium,3606
+XGBoost,Low,3464
+XGBoost,High,3444
+Random Forest,Medium,3573
+Random Forest,Low,3472
+Random Forest,High,3469
+K-Means,0,10065
+K-Means,2,242
+K-Means,1,207
+DBSCAN,Assigned to existing cluster,10345
+DBSCAN,Noise - no nearby core sample,167
+DBSCAN,Ambiguous - multiple clusters,2

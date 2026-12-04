@@ -1,8 +1,10 @@
+
 # Exclude all raw transit datasets
 data/raw/
 
 # Python environments and cache
 .venv/
+.venv-*/
 venv/
 env/
 __pycache__/
@@ -18,6 +20,7 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
 # Generated intermediate feature and audit reports
 reports/*_trip_features.csv
 reports/*_route_features.csv

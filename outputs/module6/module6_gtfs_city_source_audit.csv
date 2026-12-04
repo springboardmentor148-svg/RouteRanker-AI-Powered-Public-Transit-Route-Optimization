@@ -1,0 +1,9 @@
+city,trips_audited,trips_over_4_hours,trips_over_12_hours,trips_over_24_hours,trips_over_48_hours,trips_with_repeated_stops,trips_with_nonmonotonic_arrivals,trips_with_missing_timestamps,trips_with_gap_over_4_hours
+BANGALORE,99080,87,0,0,0,37599,0,0,0
+CHENNAI,48435,1,0,0,0,0,19,0,0
+DEHLI,78507,340,0,0,0,17676,0,0,0
+GUJARATI,461,0,0,0,0,0,0,0,0
+KOCHI,933,0,0,0,0,12,0,0,0
+MUMBAI,8669,0,0,0,0,25,0,0,0
+PUNE,10128,8,0,0,0,281,0,0,0
+TELANGANA,44892,37247,23937,8796,829,329,0,0,10

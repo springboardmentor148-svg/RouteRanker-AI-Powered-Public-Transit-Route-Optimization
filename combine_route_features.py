@@ -2,76 +2,182 @@
 import pandas as pd
 from pathlib import Path
 
-reports_dir = Path("reports")
+REPORTS_DIR = Path("reports")
+COMBINED_FILENAME = "combined_route_features.csv"
+DISTANCE_FILENAME = "route_distance_features.csv"
+KEYS = ["city", "route_id"]
 
-# Load all eight route-feature reports.
-route_files = sorted(reports_dir.glob("*_route_features.csv"))
 
-if not route_files:
-    raise FileNotFoundError(
-        "No *_route_features.csv files found in reports/"
+def load_route_features():
+    # Exclude the previous combined output from the source files.
+    route_files = sorted(
+        file_path
+        for file_path in REPORTS_DIR.glob("*_route_features.csv")
+        if file_path.name != COMBINED_FILENAME
     )
 
-route_frames = []
+    if not route_files:
+        raise FileNotFoundError(
+            "No city-specific *_route_features.csv files found."
+        )
 
-for file_path in route_files:
-    frame = pd.read_csv(
-        file_path,
+    frames = []
+
+    for file_path in route_files:
+        print("Reading:", file_path.name)
+        frame = pd.read_csv(
+            file_path,
+            dtype={"city": str, "route_id": str}
+        )
+
+        missing = [
+            column for column in KEYS + ["scheduled_trip_count"]
+            if column not in frame.columns
+        ]
+        if missing:
+            raise ValueError(
+                "{} is missing columns: {}".format(
+                    file_path.name, missing
+                )
+            )
+
+        frames.append(frame)
+
+    routes = pd.concat(frames, ignore_index=True)
+
+    duplicates = routes[
+        routes.duplicated(KEYS, keep=False)
+    ]
+
+    if not duplicates.empty:
+        print(duplicates[KEYS].to_string(index=False))
+        raise ValueError(
+            "Duplicate city/route IDs in source route features."
+        )
+
+    print("\nSource files loaded:", len(route_files))
+    print("Source route rows:", len(routes))
+    print("Duplicate source keys: 0")
+
+    return routes
+
+
+def load_distance_features():
+    distance_path = REPORTS_DIR / DISTANCE_FILENAME
+
+    if not distance_path.exists():
+        raise FileNotFoundError(
+            "Distance report not found: {}".format(distance_path)
+        )
+
+    distances = pd.read_csv(
+        distance_path,
         dtype={"city": str, "route_id": str}
     )
-    route_frames.append(frame)
 
-routes = pd.concat(route_frames, ignore_index=True)
+    required = KEYS + ["median_shape_distance_km"]
+    missing = [
+        column for column in required
+        if column not in distances.columns
+    ]
 
-# Load the shape-based route-distance report.
-distances = pd.read_csv(
-    reports_dir / "route_distance_features.csv",
-    dtype={"city": str, "route_id": str}
-)
+    if missing:
+        raise ValueError(
+            "Distance report is missing columns: {}".format(missing)
+        )
 
-# Confirm each city/route combination is unique before joining.
-keys = ["city", "route_id"]
+    duplicates = distances[
+        distances.duplicated(KEYS, keep=False)
+    ]
 
-if routes.duplicated(keys).any():
-    raise ValueError("Duplicate city/route IDs in route features.")
+    if not duplicates.empty:
+        print(duplicates[KEYS].to_string(index=False))
+        raise ValueError(
+            "Duplicate city/route IDs in distance features."
+        )
 
-if distances.duplicated(keys).any():
-    raise ValueError("Duplicate city/route IDs in distance features.")
+    print("Distance-feature rows:", len(distances))
+    return distances
 
-# Keep every route, even when its distance is unavailable.
-combined = routes.merge(
-    distances,
-    on=keys,
-    how="left",
-    validate="one_to_one"
-)
 
-# Clearly distinguish missing geometry from calculated distances.
-combined["distance_available"] = (
-    combined["median_shape_distance_km"].notna()
-)
+def main():
+    if not REPORTS_DIR.exists():
+        raise FileNotFoundError(
+            "Reports directory not found: {}".format(REPORTS_DIR)
+        )
 
-combined["distance_status"] = combined["distance_available"].map(
-    {True: "Available", False: "Unavailable"}
-)
+    routes = load_route_features()
+    distances = load_distance_features()
 
-output_path = reports_dir / "combined_route_features.csv"
-combined.to_csv(output_path, index=False)
+    combined = routes.merge(
+        distances,
+        on=KEYS,
+        how="left",
+        validate="one_to_one",
+        indicator=True
+    )
 
-print("Combined route-feature report created.")
-print("Route-feature rows:", len(routes))
-print("Combined rows:", len(combined))
-print("Routes with distance:", int(
-    combined["distance_available"].sum()
-))
-print("Routes without distance:", int(
-    (~combined["distance_available"]).sum()
-))
-print("\nDistance availability by city:")
-print(
-    combined.groupby("city")["distance_available"]
-    .agg(["count", "sum"])
-    .to_string()
-)
-print("\nSaved:", output_path)
+    # A distance is available only when a value was calculated.
+    combined["distance_available"] = (
+        combined["median_shape_distance_km"].notna()
+    )
+
+    combined["distance_status"] = combined[
+        "distance_available"
+    ].map({
+        True: "Available",
+        False: "Unavailable"
+    })
+
+    combined["distance_match_status"] = combined["_merge"].map({
+        "both": "Matched",
+        "left_only": "No distance record",
+        "right_only": "Distance only"
+    })
+
+    combined.drop(columns=["_merge"], inplace=True)
+
+    if len(combined) != len(routes):
+        raise ValueError(
+            "Unexpected row-count change during the left join."
+        )
+
+    if combined.duplicated(KEYS).any():
+        raise ValueError(
+            "Final combined report contains duplicate city/route IDs."
+        )
+
+    output_path = REPORTS_DIR / COMBINED_FILENAME
+    combined.to_csv(output_path, index=False)
+
+    print("\nCombined route-feature report created.")
+    print("Source route rows:", len(routes))
+    print("Combined rows:", len(combined))
+    print("Routes with distance:", int(
+        combined["distance_available"].sum()
+    ))
+    print("Routes without distance:", int(
+        (~combined["distance_available"]).sum()
+    ))
+
+    print("\nDistance availability by city:")
+    summary = combined.groupby("city").agg(
+        route_count=("route_id", "count"),
+        routes_with_distance=("distance_available", "sum")
+    )
+    summary["routes_without_distance"] = (
+        summary["route_count"] - summary["routes_with_distance"]
+    )
+    summary["distance_coverage_percent"] = (
+        summary["routes_with_distance"]
+        / summary["route_count"] * 100
+    ).round(2)
+
+    print(summary.to_string())
+    print("\nFinal duplicate city/route IDs: 0")
+    print("Saved:", output_path)
+
+
+if __name__ == "__main__":
+    main()
 

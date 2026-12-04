@@ -1,0 +1,9 @@
+city,total_routes,high_priority_routes,medium_priority_routes,low_priority_routes,routes_without_distance,routes_with_shape_gaps,routes_with_extreme_schedules
+BANGALORE,612,3,2,607,612,0.0,0
+CHENNAI,4725,0,1,4724,4697,0.0,0
+DEHLI,2964,4,8,2952,2964,0.0,0
+GUJARATI,22,0,0,22,0,0.0,0
+KOCHI,473,0,3,470,0,3.0,0
+MUMBAI,372,0,0,372,372,0.0,0
+PUNE,315,3,13,299,0,9.0,0
+TELANGANA,1031,392,542,97,1031,0.0,346

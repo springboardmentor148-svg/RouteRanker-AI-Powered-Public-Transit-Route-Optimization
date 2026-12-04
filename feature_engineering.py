@@ -1,43 +1,35 @@
 
 from pathlib import Path
-
 import pandas as pd
 
-
-# Project folders
 PROJECT_DIR = Path(__file__).resolve().parent
 DATA_DIR = PROJECT_DIR / "data" / "raw"
 REPORT_DIR = PROJECT_DIR / "reports"
 
-# Start with Delhi only; we'll expand to all eight cities later.
 CITIES = [
-    "BANGALORE",
-    "CHENNAI",
-    "DEHLI",
-    "GUJARATI",
-    "KOCHI",
-    "MUMBAI",
-    "PUNE",
-    "TELANGANA",
+    "BANGALORE", "CHENNAI", "DEHLI", "GUJARATI",
+    "KOCHI", "MUMBAI", "PUNE", "TELANGANA",
 ]
 
 
 def time_to_seconds(time_series):
-    """Convert GTFS HH:MM:SS strings into seconds after midnight."""
-    parts = time_series.str.split(":", expand=True).astype(int)
+    """Convert GTFS HH:MM:SS to seconds, preserving times above 24:00."""
+    parts = time_series.astype(str).str.split(":", expand=True)
 
-    return (
-        parts[0] * 3600
-        + parts[1] * 60
-        + parts[2]
-    )
+    if parts.shape[1] != 3:
+        raise ValueError("Unexpected GTFS time format.")
+
+    hours = pd.to_numeric(parts[0], errors="coerce")
+    minutes = pd.to_numeric(parts[1], errors="coerce")
+    seconds = pd.to_numeric(parts[2], errors="coerce")
+
+    return hours * 3600 + minutes * 60 + seconds
 
 
 def build_trip_features(city):
-    """Create one row of scheduled features per trip."""
+    """Create scheduled trip features for one city."""
     stop_times_path = DATA_DIR / city / "stop_times.txt"
-
-    print(f"Reading {city} stop times...")
+    print("Reading {} stop times...".format(city))
 
     stop_times = pd.read_csv(
         stop_times_path,
@@ -50,14 +42,11 @@ def build_trip_features(city):
     )
 
     stop_times["stop_sequence"] = pd.to_numeric(
-        stop_times["stop_sequence"],
-        errors="raise",
+        stop_times["stop_sequence"], errors="coerce"
     )
-
     stop_times["arrival_seconds"] = time_to_seconds(
         stop_times["arrival_time"]
     )
-
     stop_times["departure_seconds"] = time_to_seconds(
         stop_times["departure_time"]
     )
@@ -69,85 +58,134 @@ def build_trip_features(city):
     features = (
         stop_times.groupby("trip_id")
         .agg(
-            first_departure_seconds=(
-                "departure_seconds", "first"
-            ),
-            last_arrival_seconds=(
-                "arrival_seconds", "last"
-            ),
+            first_departure_seconds=("departure_seconds", "first"),
+            last_arrival_seconds=("arrival_seconds", "last"),
             number_of_stops=("stop_id", "count"),
         )
         .reset_index()
     )
 
-     
-    # Calculate trip duration in seconds.
+    # Calculate trip duration and correct a single midnight crossing.
     features["trip_duration_seconds"] = (
         features["last_arrival_seconds"]
         - features["first_departure_seconds"]
     )
 
-    # Flag trips that need the midnight correction.
     midnight_crossing = features["trip_duration_seconds"] < 0
     features["midnight_corrected"] = midnight_crossing
 
-    # Correct for one midnight crossing.
-    features.loc[midnight_crossing, "trip_duration_seconds"] += 24 * 60 * 60
+    features.loc[
+        midnight_crossing, "trip_duration_seconds"
+    ] += 24 * 3600
 
-    # Convert duration from seconds to minutes.
     features["trip_duration_minutes"] = (
         features["trip_duration_seconds"] / 60
     )
 
-    # Flag unusually long trips for review; do not delete them.
+    # Flag missing or long trip durations for review; do not delete them.
     features["duration_quality"] = "OK"
+
+    missing_duration = features["trip_duration_minutes"].isna()
+    long_duration = features["trip_duration_minutes"] > 240
+
     features.loc[
-        features["trip_duration_minutes"] > 240,
-        "duration_quality"
+        missing_duration | long_duration,
+        "duration_quality",
     ] = "Review"
 
-    # Flag schedules containing extreme GTFS times (48 hours or more).
+    # Preserve the existing extreme-time check.
     features["extreme_schedule_time"] = (
         (features["first_departure_seconds"] >= 48 * 3600)
         | (features["last_arrival_seconds"] >= 48 * 3600)
     )
-    
-   
 
-    # Time-of-day features
+    # Departure time features.
     features["departure_hour"] = (
         features["first_departure_seconds"] // 3600
-    ).astype(int)
+    ).astype("Int64")
 
     def classify_departure(hour):
+        if pd.isna(hour):
+            return "Unknown"
         if 5 <= hour < 7:
             return "Early morning"
-        elif 7 <= hour < 10:
+        if 7 <= hour < 10:
             return "Morning peak"
-        elif 10 <= hour < 15:
+        if 10 <= hour < 15:
             return "Midday"
-        elif 15 <= hour < 17:
+        if 15 <= hour < 17:
             return "Afternoon peak"
-        elif 17 <= hour < 21:
+        if 17 <= hour < 21:
             return "Evening"
-        else:
-            return "Night"
+        return "Night"
 
     features["departure_period"] = (
         features["departure_hour"].apply(classify_departure)
     )
 
-    
-    # Add route IDs from the cleaned trip records.
-    cleaned_trips_path = REPORT_DIR / f"{city}_trips_cleaned.txt"
+    # Read trip metadata, using the cleaned Delhi file if available.
+    cleaned_path = REPORT_DIR / "{}_trips_cleaned.txt".format(city)
 
-    if city == "DEHLI" and cleaned_trips_path.exists():
-        trips = pd.read_csv(cleaned_trips_path, dtype=str)
+    if city == "DEHLI" and cleaned_path.exists():
+        trips = pd.read_csv(cleaned_path, dtype=str)
     else:
-        trips_path = DATA_DIR / city / "trips.txt"
-        trips = pd.read_csv(trips_path, dtype=str)
+        trips = pd.read_csv(
+            DATA_DIR / city / "trips.txt", dtype=str
+        )
 
-    route_lookup = trips[["trip_id", "route_id"]].drop_duplicates(
+    required = ["trip_id", "route_id", "service_id"]
+    missing = [
+        column for column in required
+        if column not in trips.columns
+    ]
+
+    if missing:
+        raise ValueError(
+            "{} trips.txt is missing: {}".format(
+                city, ", ".join(missing)
+            )
+        )
+
+    if "direction_id" not in trips.columns:
+        trips["direction_id"] = "unknown"
+
+    trips["direction_id"] = (
+        trips["direction_id"].fillna("unknown").astype(str)
+    )
+
+    # Keep the fields needed for route and service-pattern analysis.
+    metadata_columns = [
+        "route_id", "service_id", "direction_id"
+    ]
+
+    route_lookup = trips[
+        ["trip_id"] + metadata_columns
+    ]
+
+    # Do not silently choose metadata when a trip ID has conflicts.
+    metadata_variants = (
+        route_lookup.groupby("trip_id")[metadata_columns]
+        .nunique(dropna=False)
+    )
+
+    conflicting_ids = metadata_variants.index[
+        (metadata_variants > 1).any(axis=1)
+    ]
+
+    if len(conflicting_ids) > 0:
+        examples = ", ".join(
+            str(value) for value in conflicting_ids[:10]
+        )
+
+        raise ValueError(
+            "Conflicting route/service metadata for {} trip IDs. "
+            "Examples: {}".format(
+                len(conflicting_ids), examples
+            )
+        )
+
+    # Exact duplicate metadata rows are safe to collapse.
+    route_lookup = route_lookup.drop_duplicates(
         subset=["trip_id"]
     )
 
@@ -160,32 +198,47 @@ def build_trip_features(city):
 
     features["city"] = city
 
+    # Scheduled headway: difference between consecutive trip departures.
+    # Compare within the same city, route, service pattern and direction.
+    groups = ["city", "route_id", "service_id", "direction_id"]
+
+    features = features.sort_values(
+        groups + ["first_departure_seconds"]
+    )
+
+    features["headway_minutes"] = (
+        features.groupby(groups)["first_departure_seconds"].diff() / 60
+    )
+
+    # A zero or negative gap is not treated as a valid headway.
+    features.loc[
+        features["headway_minutes"] <= 0, "headway_minutes"
+    ] = float("nan")
+
     return features
-
-
-
-
 
 
 def main():
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
 
+    failed_cities = []
+
     for city in CITIES:
-        print(f"\nProcessing {city}...")
+        print("\nProcessing {}...".format(city))
 
         try:
             features = build_trip_features(city)
 
-            trip_output = REPORT_DIR / f"{city}_trip_features.csv"
+            trip_output = REPORT_DIR / "{}_trip_features.csv".format(city)
             features.to_csv(trip_output, index=False)
 
-           
-            # Original route-level statistics, including all scheduled trips.
             route_features = (
                 features.groupby(["city", "route_id"], as_index=False)
                 .agg(
                     scheduled_trip_count=("trip_id", "nunique"),
-                    average_trip_duration_minutes=("trip_duration_minutes", "mean"),
+                    average_trip_duration_minutes=(
+                        "trip_duration_minutes", "mean"
+                    ),
                     average_stops_per_trip=("number_of_stops", "mean"),
                     trips_flagged_for_review=(
                         "duration_quality",
@@ -197,12 +250,14 @@ def main():
                     midnight_corrected_trip_count=(
                         "midnight_corrected", "sum"
                     ),
+                    average_headway_minutes=("headway_minutes", "mean"),
+                    median_headway_minutes=("headway_minutes", "median"),
+                    headway_observation_count=("headway_minutes", "count"),
                 )
             )
 
-            # Calculate a separate average using only trips not flagged
-            # for duration review. Keep the original average unchanged.
-            reliable_durations = (
+            # Average duration using only reviewed-as-OK trips.
+            reliable = (
                 features.loc[features["duration_quality"] == "OK"]
                 .groupby(["city", "route_id"])["trip_duration_minutes"]
                 .mean()
@@ -211,47 +266,65 @@ def main():
             )
 
             route_features = route_features.merge(
-                reliable_durations,
+                reliable,
                 on=["city", "route_id"],
                 how="left",
                 validate="one_to_one",
             )
 
-            # Make data coverage explicit for each route.
             route_features["unflagged_trip_count"] = (
                 route_features["scheduled_trip_count"]
                 - route_features["trips_flagged_for_review"]
             )
 
-            route_features["route_duration_quality"] = "Has unflagged trips"
+            route_features["route_duration_quality"] = (
+                "Has unflagged trips"
+            )
+
             route_features.loc[
                 route_features["unflagged_trip_count"] == 0,
                 "route_duration_quality",
             ] = "No unflagged trips"
 
-            # Round numeric averages for readability.
             average_columns = [
                 "average_trip_duration_minutes",
                 "average_stops_per_trip",
                 "average_unflagged_trip_duration_minutes",
+                "average_headway_minutes",
+                "median_headway_minutes",
             ]
 
-            route_features[average_columns] = route_features[
-                average_columns
-            ].round(2)
+            route_features[average_columns] = (
+                route_features[average_columns].round(2)
+            )
 
-            route_output = REPORT_DIR / f"{city}_route_features.csv"
+            route_output = REPORT_DIR / "{}_route_features.csv".format(city)
             route_features.to_csv(route_output, index=False)
 
-            print(f"  Trips processed: {len(features)}")
-            print(f"  Routes processed: {len(route_features)}")
-            print(f"  Trip features saved: {trip_output}")
-            print(f"  Route features saved: {route_output}")
+            print("  Trips processed:", len(features))
+            print("  Routes processed:", len(route_features))
+            print(
+                "  Valid headway observations:",
+                int(features["headway_minutes"].notna().sum()),
+            )
+            print("  Trip features saved:", trip_output)
+            print("  Route features saved:", route_output)
 
         except Exception as error:
-            print(f"  ERROR processing {city}: {error}")
+            failed_cities.append(city)
+            print(
+                "  ERROR processing {}: {}".format(city, error)
+            )
+
+    if failed_cities:
+        raise RuntimeError(
+            "Feature engineering failed for: {}".format(
+                ", ".join(failed_cities)
+            )
+        )
 
     print("\nFEATURE ENGINEERING RUN FINISHED.")
+    print("All {} cities processed successfully.".format(len(CITIES)))
 
 
 if __name__ == "__main__":
