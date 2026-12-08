@@ -182,3 +182,49 @@ This work is Module 1 of Milestone 1 (Data Collection and Feature Engineering) o
 
 The project license is to be set according to the repository guidelines. The data keeps the licences of its sources (see the source table): ODbL for Bengaluru and Kolkata, MIT-style for Mumbai and the Pune GTFS, and no licence file for the Hyderabad, Chennai and Delhi sources. Check each licence before redistributing the data.
 
+
+# Module 7: Streamlit dashboard
+
+Module 7 adds a local interactive dashboard to the existing RouteRanker project. It reads, but does not edit, the supplied route features, Module 4 prepared dataset, Module 5 models/assignments, and Module 6 optimization outputs. The original project README content above is retained.
+
+## Run in VS Code on Windows
+
+Open the existing `ROUT` folder in VS Code. In its PowerShell terminal, install the pinned packages into your Python 3.15 user site and start the dashboard:
+
+```powershell
+& 'C:\Program Files\Python315\python.exe' -m pip install --user -r requirements.txt
+& 'C:\Program Files\Python315\python.exe' -m streamlit run app.py
+```
+
+Open the local Streamlit address printed in the terminal (normally `http://localhost:8501`). The user-site install keeps compiled package files out of a project-local virtual environment, which can be blocked by Windows Application Control on some managed PCs.
+
+If the app is launched from a copied dashboard folder, set the source project location first:
+
+```powershell
+$env:ROUTERANKER_ROOT = 'C:\path\to\ROUT'
+python -m streamlit run app.py
+```
+
+## Dashboard sections
+
+The sidebar contains Home, Dataset Overview, Exploratory Data Analysis, Route Analysis, Clustering Results, Machine Learning Predictions, Route Optimization, Current vs Optimized Results, and About / Project Information. The city and route filters apply where record-level data is available. An animation toggle disables all decorative motion.
+
+The dashboard reads the five-city Module 4-6 feature dataset and saved Module 5/6 outputs from the existing project. It does not train classifiers or invent route labels. Random Forest and XGBoost remain unavailable because no trained classifier files or labelled target data were supplied. All schedules and trip counts describe planned service, not ridership.
+
+Upload accepts CSV or XLSX route tables with `city` and `route_id` columns. Uploads are checked in memory and are not saved or merged into model results. Missing values are reported, not blindly replaced.
+
+## Tests
+
+Install the requirements above, then from the project root run:
+
+```powershell
+python -m pytest tests/test_smoke.py -q
+```
+
+The tests cover the nine page routes, route-key validation, empty filters, comparison calculations, and expected source-artifact loading.
+
+## Jitter exports
+
+Jitter files are optional. The dashboard has CSS/native fallbacks and works without those exports. See `docs/JITTER_EXPORT_GUIDE.md` for target names, formats, palette, page usage and fallback behavior. Verify your Jitter plan's licensing and watermark conditions before exporting.
+
+See `docs/TECHNICAL_DOCUMENTATION.md` for source mappings, architecture, data flow and limitations.
