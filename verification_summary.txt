@@ -1,0 +1,601 @@
+
+==========================================================================================
+MODULE: module3_eda
+==========================================================================================
+FOLDER FOUND
+
+FILE: module3_eda\Module3_EDA.ipynb
+NOTEBOOK FOUND
+
+FILE: module3_eda\outputs\bengaluru_potential_route_overlaps.csv
+COLUMNS: route_id_1, route_id_2, shared_stops
+FILE SIZE: 9.96 MB
+
+FILE: module3_eda\outputs\bengaluru_route_trip_summary.csv
+COLUMNS: route_long_name, route_short_name, agency_id, route_type, route_id, total_trips
+FILE SIZE: 0.28 MB
+
+FILE: module3_eda\outputs\bengaluru_shared_stop_summary.csv
+COLUMNS: stop_name, parent_station, zone_id, stop_id, stop_desc, stop_lat, stop_lon, location_type, platform_code, routes_serving_stop
+FILE SIZE: 0.91 MB
+
+FILE: module3_eda\outputs\chennai_potential_route_overlaps.csv
+COLUMNS: route_id_1, route_id_2, shared_stops
+FILE SIZE: 8.49 MB
+
+FILE: module3_eda\outputs\chennai_route_trip_summary.csv
+COLUMNS: route_id, route_short_name, route_long_name, route_type, agency_id, route_desc, route_color, route_text_color, total_trips
+FILE SIZE: 0.29 MB
+
+FILE: module3_eda\outputs\chennai_shared_stop_summary.csv
+COLUMNS: stop_id, stop_name, stop_lat, stop_lon, stop_desc, zone_id, location_type, parent_station, platform_code, stop_code, routes_serving_stop
+FILE SIZE: 0.36 MB
+
+FILE: module3_eda\outputs\city_route_comparison.csv
+COLUMNS: city, total_routes, total_scheduled_trips, average_trips_per_route, average_distinct_stops
+FILE SIZE: 0.00 MB
+
+FILE: module3_eda\outputs\city_wise_summary.csv
+COLUMNS: City, Total Routes, Total Trips, Total Stops, Total Stop-Time Records, Total Services
+FILE SIZE: 0.00 MB
+
+FILE: module3_eda\outputs\coordinate_quality_summary.csv
+COLUMNS: City, Total stops, Valid coordinate pairs, Missing or invalid coordinates, Unique coordinate pairs
+FILE SIZE: 0.00 MB
+
+FILE: module3_eda\outputs\correlation_matrix.csv
+COLUMNS: Unnamed: 0, trip_count, distinct_stops, route_length_km, average_headway_minutes, minimum_headway_minutes, maximum_headway_minutes, headway_gap_count, zero_minute_gap_count
+FILE SIZE: 0.00 MB
+
+FILE: module3_eda\outputs\data_quality_summary.csv
+COLUMNS: Column, Missing_Count, Missing_Percentage
+FILE SIZE: 0.00 MB
+
+FILE: module3_eda\outputs\delhi_potential_route_overlaps.csv
+COLUMNS: route_id_1, route_id_2, shared_stops
+FILE SIZE: 3.65 MB
+
+FILE: module3_eda\outputs\delhi_route_trip_summary.csv
+COLUMNS: agency_id, route_id, route_long_name, route_short_name, route_type, total_trips
+FILE SIZE: 0.07 MB
+
+FILE: module3_eda\outputs\delhi_shared_stop_summary.csv
+COLUMNS: stop_id, stop_code, stop_name, stop_lat, stop_lon, zone_id, routes_serving_stop
+FILE SIZE: 0.37 MB
+
+FILE: module3_eda\outputs\eda_data_quality_summary.csv
+COLUMNS: City, File, Rows, Columns, Missing cells, Duplicate rows
+FILE SIZE: 0.00 MB
+
+FILE: module3_eda\outputs\eda_relationship_checks.csv
+COLUMNS: City, Check, Issue count
+FILE SIZE: 0.00 MB
+
+FILE: module3_eda\outputs\feature_dataset_statistics.csv
+COLUMNS: Unnamed: 0, count, mean, std, min, 25%, 50%, 75%, max
+FILE SIZE: 0.00 MB
+
+FILE: module3_eda\outputs\high_trip_count_routes_by_city.csv
+COLUMNS: city, routes_over_200_trips
+FILE SIZE: 0.00 MB
+
+FILE: module3_eda\outputs\hourly_scheduled_departures.csv
+COLUMNS: Hour, Bengaluru, Chennai, Delhi, Hyderabad, Kochi, Mumbai, Pune
+FILE SIZE: 0.00 MB
+
+FILE: module3_eda\outputs\hourly_scheduled_departures_by_city.csv
+COLUMNS: city, trips_starting_hour_00, trips_starting_hour_01, trips_starting_hour_02, trips_starting_hour_03, trips_starting_hour_04, trips_starting_hour_05, trips_starting_hour_06, trips_starting_hour_07, trips_starting_hour_08, trips_starting_hour_09, trips_starting_hour_10, trips_starting_hour_11, trips_starting_hour_12, trips_starting_hour_13, trips_starting_hour_14, trips_starting_hour_15, trips_starting_hour_16, trips_starting_hour_17, trips_starting_hour_18, trips_starting_hour_19, trips_starting_hour_20, trips_starting_hour_21, trips_starting_hour_22, trips_starting_hour_23, trips_starting_hour_24_plus
+FILE SIZE: 0.00 MB
+
+FILE: module3_eda\outputs\hyderabad_potential_route_overlaps.csv
+COLUMNS: route_id_1, route_id_2, shared_stops
+FILE SIZE: 0.12 MB
+
+FILE: module3_eda\outputs\hyderabad_route_trip_summary.csv
+COLUMNS: route_id, route_short_name, route_long_name, route_type, total_trips
+FILE SIZE: 0.00 MB
+
+FILE: module3_eda\outputs\hyderabad_shared_stop_summary.csv
+COLUMNS: stop_id, stop_name, stop_code, stop_lat, stop_lon, routes_serving_stop
+FILE SIZE: 0.00 MB
+
+FILE: module3_eda\outputs\kochi_potential_route_overlaps.csv
+COLUMNS: route_id_1, route_id_2, shared_stops
+FILE SIZE: 1.05 MB
+
+FILE: module3_eda\outputs\kochi_route_trip_summary.csv
+COLUMNS: route_id, agency_id, route_short_name, route_long_name, route_desc, route_type, route_url, route_color, route_text_color, total_trips
+FILE SIZE: 0.07 MB
+
+FILE: module3_eda\outputs\kochi_shared_stop_summary.csv
+COLUMNS: stop_id, stop_code, stop_name, stop_desc, stop_lat, stop_lon, zone_id, stop_url, location_type, parent_station, stop_timezone, wheelchair_boarding, routes_serving_stop
+FILE SIZE: 0.19 MB
+
+FILE: module3_eda\outputs\missing_value_decisions.csv
+COLUMNS: column, importance, decision
+FILE SIZE: 0.00 MB
+
+FILE: module3_eda\outputs\missing_value_review.csv
+COLUMNS: column, missing_count, missing_percentage
+FILE SIZE: 0.00 MB
+
+FILE: module3_eda\outputs\missing_values_by_city.csv
+COLUMNS: city, route_length_km, number_of_shapes, average_headway_minutes, route_short_name, first_departure, weekday_service, agency_id
+FILE SIZE: 0.00 MB
+
+FILE: module3_eda\outputs\mumbai_potential_route_overlaps.csv
+COLUMNS: route_id_1, route_id_2, shared_stops
+FILE SIZE: 0.15 MB
+
+FILE: module3_eda\outputs\mumbai_route_trip_summary.csv
+COLUMNS: route_id, agency_id, route_short_name, route_long_name, route_type, total_trips
+FILE SIZE: 0.06 MB
+
+FILE: module3_eda\outputs\mumbai_shared_stop_summary.csv
+COLUMNS: stop_id, stop_name, stop_lat, stop_lon, routes_serving_stop
+FILE SIZE: 0.40 MB
+
+FILE: module3_eda\outputs\outlier_review_iqr.csv
+COLUMNS: column, valid_values, lower_bound, upper_bound, outlier_count, outlier_percentage, minimum, maximum
+FILE SIZE: 0.00 MB
+
+FILE: module3_eda\outputs\outlier_summary.csv
+COLUMNS: city, route_count, Q1, Q3, IQR, lower_bound, upper_bound, outlier_count
+FILE SIZE: 0.00 MB
+
+FILE: module3_eda\outputs\potential_outlier_routes.csv
+COLUMNS: city, route_id, trip_count, outlier, lower_bound, upper_bound
+FILE SIZE: 0.06 MB
+
+FILE: module3_eda\outputs\pune_potential_route_overlaps.csv
+COLUMNS: route_id_1, route_id_2, shared_stops
+FILE SIZE: 0.20 MB
+
+FILE: module3_eda\outputs\pune_route_trip_summary.csv
+COLUMNS: route_id, agency_id, route_short_name, route_long_name, route_type, total_trips
+FILE SIZE: 0.04 MB
+
+FILE: module3_eda\outputs\pune_shared_stop_summary.csv
+COLUMNS: stop_id, stop_name, stop_lat, stop_lon, routes_serving_stop
+FILE SIZE: 0.33 MB
+
+FILE: module3_eda\outputs\route_comparison_summary.csv
+COLUMNS: city, route_id, route_short_name, trip_count, distinct_stops
+FILE SIZE: 0.39 MB
+
+FILE: module3_eda\outputs\route_distinct_stop_summary.csv
+COLUMNS: city, route_id, distinct_stops
+FILE SIZE: 0.27 MB
+
+FILE: module3_eda\outputs\route_frequency_statistics.csv
+COLUMNS: City, Routes with trips, Routes without trips, Minimum trips per route, Median trips per route, Average trips per active route, Maximum trips per route
+FILE SIZE: 0.00 MB
+
+FILE: module3_eda\outputs\route_length_analysis_data.csv
+COLUMNS: city, route_id, trip_count, route_length_km
+FILE SIZE: 0.19 MB
+
+FILE: module3_eda\outputs\route_overlap_city_summary.csv
+COLUMNS: City, Route pairs sharing at least 3 stops, Pairs sharing at least 5 stops, Maximum shared stops between a pair
+FILE SIZE: 0.00 MB
+
+FILE: module3_eda\outputs\trip_count_summary_by_city.csv
+COLUMNS: city, route_count, average_trips, median_trips, maximum_trips
+FILE SIZE: 0.00 MB
+
+FILE: module3_eda\outputs\weekday_weekend_summary.csv
+COLUMNS: city, routes_with_weekday_data, routes_with_weekend_data, average_trip_count
+FILE SIZE: 0.00 MB
+
+==========================================================================================
+MODULE: module4_preprocessing
+==========================================================================================
+FOLDER FOUND
+
+FILE: module4_preprocessing\Module4_Data_Preprocessing.ipynb
+NOTEBOOK FOUND
+
+FILE: module4_preprocessing\outputs\feature_selection_report.csv
+COLUMNS: Feature, Feature_Type
+FILE SIZE: 0.00 MB
+
+FILE: module4_preprocessing\outputs\final_clustering_dataset.csv
+COLUMNS: trip_count, distinct_stops, trips_starting_hour_00, trips_starting_hour_01, trips_starting_hour_02, trips_starting_hour_03, trips_starting_hour_04, trips_starting_hour_05, trips_starting_hour_06, trips_starting_hour_07, trips_starting_hour_08, trips_starting_hour_09, trips_starting_hour_10, trips_starting_hour_11, trips_starting_hour_12, trips_starting_hour_13, trips_starting_hour_14, trips_starting_hour_15, trips_starting_hour_16, trips_starting_hour_17, trips_starting_hour_18, trips_starting_hour_19, trips_starting_hour_20, trips_starting_hour_21, trips_starting_hour_22, trips_starting_hour_23, trips_starting_hour_24_plus, city_Bengaluru, city_Chennai, city_Delhi, city_Hyderabad, city_Kochi, city_Mumbai, city_Pune, route_type_1, route_type_2, route_type_3, route_type_4
+FILE SIZE: 8.26 MB
+
+FILE: module4_preprocessing\outputs\final_processed_dataset.csv
+COLUMNS: city, route_id, route_short_name, route_long_name, route_type, trip_count, distinct_stops, first_departure, last_departure, weekday_service, weekend_service, agency_id, trips_starting_hour_00, trips_starting_hour_01, trips_starting_hour_02, trips_starting_hour_03, trips_starting_hour_04, trips_starting_hour_05, trips_starting_hour_06, trips_starting_hour_07, trips_starting_hour_08, trips_starting_hour_09, trips_starting_hour_10, trips_starting_hour_11, trips_starting_hour_12, trips_starting_hour_13, trips_starting_hour_14, trips_starting_hour_15, trips_starting_hour_16, trips_starting_hour_17, trips_starting_hour_18, trips_starting_hour_19, trips_starting_hour_20, trips_starting_hour_21, trips_starting_hour_22, trips_starting_hour_23, trips_starting_hour_24_plus, route_desc, route_color, route_text_color, route_url, route_length_km, number_of_shapes, headway_gap_count, average_headway_minutes, minimum_headway_minutes, maximum_headway_minutes, zero_minute_gap_count
+FILE SIZE: 2.50 MB
+
+FILE: module4_preprocessing\outputs\headway_investigation_report.csv
+COLUMNS: city, route_id, direction_id, service_id, stop_id, trip_count, distinct_departures, first_departure, last_departure
+FILE SIZE: 0.13 MB
+
+FILE: module4_preprocessing\outputs\missing_values_report.csv
+COLUMNS: Column, Missing_Count, Missing_Percentage
+FILE SIZE: 0.00 MB
+
+FILE: module4_preprocessing\outputs\RouteRanker_preprocessed_reference_dataset.csv
+COLUMNS: city, route_id, route_short_name, route_long_name, route_type, trip_count, distinct_stops, weekday_service, weekend_service, agency_id, trips_starting_hour_00, trips_starting_hour_01, trips_starting_hour_02, trips_starting_hour_03, trips_starting_hour_04, trips_starting_hour_05, trips_starting_hour_06, trips_starting_hour_07, trips_starting_hour_08, trips_starting_hour_09, trips_starting_hour_10, trips_starting_hour_11, trips_starting_hour_12, trips_starting_hour_13, trips_starting_hour_14, trips_starting_hour_15, trips_starting_hour_16, trips_starting_hour_17, trips_starting_hour_18, trips_starting_hour_19, trips_starting_hour_20, trips_starting_hour_21, trips_starting_hour_22, trips_starting_hour_23, trips_starting_hour_24_plus, first_departure_hour, last_departure_hour
+FILE SIZE: 1.90 MB
+
+FILE: module4_preprocessing\outputs\RouteRanker_scaled_dataset.csv
+COLUMNS: trip_count, distinct_stops, weekday_service, weekend_service, trips_starting_hour_00, trips_starting_hour_01, trips_starting_hour_02, trips_starting_hour_03, trips_starting_hour_04, trips_starting_hour_05, trips_starting_hour_06, trips_starting_hour_07, trips_starting_hour_08, trips_starting_hour_09, trips_starting_hour_10, trips_starting_hour_11, trips_starting_hour_12, trips_starting_hour_13, trips_starting_hour_14, trips_starting_hour_15, trips_starting_hour_16, trips_starting_hour_17, trips_starting_hour_18, trips_starting_hour_19, trips_starting_hour_20, trips_starting_hour_21, trips_starting_hour_22, trips_starting_hour_23, trips_starting_hour_24_plus, city_Bengaluru, city_Chennai, city_Delhi, city_Hyderabad, city_Kochi, city_Mumbai, city_Pune, transport_1, transport_2, transport_3, transport_4
+FILE SIZE: 8.06 MB
+
+FILE: module4_preprocessing\outputs\RouteRanker_standard_scaler.pkl
+MODEL FILE FOUND
+
+FILE: module4_preprocessing\outputs\scaled_features.csv
+COLUMNS: trip_count, distinct_stops, route_length_km
+FILE SIZE: 0.70 MB
+
+FILE: module4_preprocessing\two_trip_routes_all_cities.csv
+COLUMNS: city, route_id, route_short_name, route_long_name, route_type, trip_count, distinct_stops, first_departure, last_departure, weekday_service, weekend_service, agency_id, trips_starting_hour_00, trips_starting_hour_01, trips_starting_hour_02, trips_starting_hour_03, trips_starting_hour_04, trips_starting_hour_05, trips_starting_hour_06, trips_starting_hour_07, trips_starting_hour_08, trips_starting_hour_09, trips_starting_hour_10, trips_starting_hour_11, trips_starting_hour_12, trips_starting_hour_13, trips_starting_hour_14, trips_starting_hour_15, trips_starting_hour_16, trips_starting_hour_17, trips_starting_hour_18, trips_starting_hour_19, trips_starting_hour_20, trips_starting_hour_21, trips_starting_hour_22, trips_starting_hour_23, trips_starting_hour_24_plus, route_desc, route_color, route_text_color, route_url, route_length_km, number_of_shapes, headway_gap_count, average_headway_minutes, minimum_headway_minutes, maximum_headway_minutes, zero_minute_gap_count, same_departure_time
+FILE SIZE: 0.46 MB
+
+FILE: module4_preprocessing\two_trip_routes_city_summary.csv
+COLUMNS: city, False, True
+FILE SIZE: 0.00 MB
+
+==========================================================================================
+MODULE: module5_model_development
+==========================================================================================
+FOLDER FOUND
+
+FILE: module5_model_development\01_kmeans_clustering.ipynb
+NOTEBOOK FOUND
+
+FILE: module5_model_development\02_dbscan_clustering.ipynb
+NOTEBOOK FOUND
+
+FILE: module5_model_development\03_random_forest.ipynb
+NOTEBOOK FOUND
+
+FILE: module5_model_development\04_xgboost.ipynb
+NOTEBOOK FOUND
+
+FILE: module5_model_development\05_model_comparison.ipynb
+NOTEBOOK FOUND
+
+FILE: module5_model_development\outputs\cluster_city_distribution.csv
+COLUMNS: Cluster, city_Bengaluru, city_Chennai, city_Delhi, city_Hyderabad, city_Kochi, city_Mumbai, city_Pune
+FILE SIZE: 0.00 MB
+
+FILE: module5_model_development\outputs\clustering_model_comparison.csv
+COLUMNS: Metric, K-Means, DBSCAN
+FILE SIZE: 0.00 MB
+
+FILE: module5_model_development\outputs\dbscan_city_wise_noise_rate.csv
+COLUMNS: City, Total Routes, Noise Routes, Noise Percentage
+FILE SIZE: 0.00 MB
+
+FILE: module5_model_development\outputs\dbscan_cluster_distribution.csv
+COLUMNS: Cluster, Number_of_Routes
+FILE SIZE: 0.00 MB
+
+FILE: module5_model_development\outputs\dbscan_clustered_dataset.csv
+COLUMNS: trip_count, distinct_stops, trips_starting_hour_00, trips_starting_hour_01, trips_starting_hour_02, trips_starting_hour_03, trips_starting_hour_04, trips_starting_hour_05, trips_starting_hour_06, trips_starting_hour_07, trips_starting_hour_08, trips_starting_hour_09, trips_starting_hour_10, trips_starting_hour_11, trips_starting_hour_12, trips_starting_hour_13, trips_starting_hour_14, trips_starting_hour_15, trips_starting_hour_16, trips_starting_hour_17, trips_starting_hour_18, trips_starting_hour_19, trips_starting_hour_20, trips_starting_hour_21, trips_starting_hour_22, trips_starting_hour_23, trips_starting_hour_24_plus, city_Bengaluru, city_Chennai, city_Delhi, city_Hyderabad, city_Kochi, city_Mumbai, city_Pune, route_type_1, route_type_2, route_type_3, route_type_4, dbscan_cluster
+FILE SIZE: 8.27 MB
+
+FILE: module5_model_development\outputs\dbscan_evaluation_comparison.csv
+COLUMNS: eps, clusters, noise_points, noise_percentage, silhouette_score, davies_bouldin_index
+FILE SIZE: 0.00 MB
+
+FILE: module5_model_development\outputs\dbscan_evaluation_metrics.csv
+COLUMNS: Metric, Value
+FILE SIZE: 0.00 MB
+
+FILE: module5_model_development\outputs\dbscan_noise_analysis.csv
+COLUMNS: Feature, Noise_Mean, Clustered_Mean, Difference
+FILE SIZE: 0.00 MB
+
+FILE: module5_model_development\outputs\dbscan_noise_city_distribution.csv
+COLUMNS: Unnamed: 0, 0
+FILE SIZE: 0.00 MB
+
+FILE: module5_model_development\outputs\dbscan_noise_profile_comparison.csv
+COLUMNS: Unnamed: 0, Noise Points, Clustered Points
+FILE SIZE: 0.00 MB
+
+FILE: module5_model_development\outputs\dbscan_parameter_tuning.csv
+COLUMNS: eps, clusters, noise_points, noise_percentage
+FILE SIZE: 0.00 MB
+
+FILE: module5_model_development\outputs\final_dbscan_model.pkl
+MODEL FILE FOUND
+
+FILE: module5_model_development\outputs\final_kmeans_model.pkl
+MODEL FILE FOUND
+
+FILE: module5_model_development\outputs\final_random_forest_model.pkl
+MODEL FILE FOUND
+
+FILE: module5_model_development\outputs\final_xgboost_model.pkl
+MODEL FILE FOUND
+
+FILE: module5_model_development\outputs\kmeans_cluster_profile.csv
+COLUMNS: Unnamed: 0, trip_count, trip_count.1, trip_count.2, distinct_stops, distinct_stops.1, distinct_stops.2
+FILE SIZE: 0.00 MB
+
+FILE: module5_model_development\outputs\kmeans_cluster_summary.csv
+COLUMNS: Cluster, trip_count, distinct_stops
+FILE SIZE: 0.00 MB
+
+FILE: module5_model_development\outputs\kmeans_clustered_dataset.csv
+COLUMNS: trip_count, distinct_stops, trips_starting_hour_00, trips_starting_hour_01, trips_starting_hour_02, trips_starting_hour_03, trips_starting_hour_04, trips_starting_hour_05, trips_starting_hour_06, trips_starting_hour_07, trips_starting_hour_08, trips_starting_hour_09, trips_starting_hour_10, trips_starting_hour_11, trips_starting_hour_12, trips_starting_hour_13, trips_starting_hour_14, trips_starting_hour_15, trips_starting_hour_16, trips_starting_hour_17, trips_starting_hour_18, trips_starting_hour_19, trips_starting_hour_20, trips_starting_hour_21, trips_starting_hour_22, trips_starting_hour_23, trips_starting_hour_24_plus, city_Bengaluru, city_Chennai, city_Delhi, city_Hyderabad, city_Kochi, city_Mumbai, city_Pune, route_type_1, route_type_2, route_type_3, route_type_4, Cluster
+FILE SIZE: 8.26 MB
+
+FILE: module5_model_development\outputs\kmeans_dbscan_comparison.csv
+COLUMNS: Metric, K-Means, DBSCAN
+FILE SIZE: 0.00 MB
+
+FILE: module5_model_development\outputs\kmeans_evaluation_results.csv
+COLUMNS: K, Silhouette Score, Davies-Bouldin Index
+FILE SIZE: 0.00 MB
+
+FILE: module5_model_development\outputs\kmeans_final_evaluation.csv
+COLUMNS: Metric, Value
+FILE SIZE: 0.00 MB
+
+FILE: module5_model_development\outputs\random_forest_evaluation_metrics.csv
+COLUMNS: Metric, Random Forest
+FILE SIZE: 0.00 MB
+
+FILE: module5_model_development\outputs\random_forest_feature_importance.csv
+COLUMNS: Feature, Importance
+FILE SIZE: 0.00 MB
+
+FILE: module5_model_development\outputs\supervised_model_comparison.csv
+COLUMNS: Metric, Random Forest, XGBoost
+FILE SIZE: 0.00 MB
+
+FILE: module5_model_development\outputs\xgboost_evaluation_metrics.csv
+COLUMNS: Metric, XGBoost
+FILE SIZE: 0.00 MB
+
+FILE: module5_model_development\outputs\xgboost_feature_importance.csv
+COLUMNS: Feature, Importance
+FILE SIZE: 0.00 MB
+
+==========================================================================================
+MODULE: module5_machine_learning
+==========================================================================================
+FOLDER NOT FOUND
+
+==========================================================================================
+MODULE: module6_model_inference_optimization
+==========================================================================================
+FOLDER FOUND
+
+FILE: module6_model_inference_optimization\outputs\broader_route_overlap_investigation_pairs.csv
+COLUMNS: city, route_id_1, route_short_name_1, route_long_name_1, trip_count_1, distinct_stops_1, headway_1, route_id_2, route_short_name_2, route_long_name_2, trip_count_2, distinct_stops_2, headway_2, shared_stops, Shared_Stop_Coverage_Smaller_Route_Percent, Route_1_Needs_Investigation, Route_2_Needs_Investigation
+FILE SIZE: 8.35 MB
+
+FILE: module6_model_inference_optimization\outputs\city_wise_investigation_summary.csv
+COLUMNS: city, Total_Candidate_Routes, Low_Trip_Routes, Long_Headway_Routes, Missing_Headway_Routes, Average_Trip_Count, Average_Route_Length_KM
+FILE SIZE: 0.00 MB
+
+FILE: module6_model_inference_optimization\outputs\cluster_wise_investigation_summary.csv
+COLUMNS: KMeans_Cluster, Candidate_Routes, Low_Trip_Routes, Long_Headway_Routes, Missing_Headway_Routes, Average_Trip_Count
+FILE SIZE: 0.00 MB
+
+FILE: module6_model_inference_optimization\outputs\high_priority_route_overlap_pairs.csv
+COLUMNS: city, route_id_1, route_short_name_1, route_long_name_1, trip_count_1, distinct_stops_1, headway_1, route_id_2, route_short_name_2, route_long_name_2, trip_count_2, distinct_stops_2, headway_2, shared_stops, Shared_Stop_Coverage_Smaller_Route_Percent
+FILE SIZE: 0.02 MB
+
+FILE: module6_model_inference_optimization\outputs\optimization_suggestions\all_city_route_splitting_assessment.csv
+COLUMNS: city, route_id, route_short_name, route_long_name, route_type, trip_count, distinct_stops, first_departure, last_departure, weekday_service, weekend_service, agency_id, trips_starting_hour_00, trips_starting_hour_01, trips_starting_hour_02, trips_starting_hour_03, trips_starting_hour_04, trips_starting_hour_05, trips_starting_hour_06, trips_starting_hour_07, trips_starting_hour_08, trips_starting_hour_09, trips_starting_hour_10, trips_starting_hour_11, trips_starting_hour_12, trips_starting_hour_13, trips_starting_hour_14, trips_starting_hour_15, trips_starting_hour_16, trips_starting_hour_17, trips_starting_hour_18, trips_starting_hour_19, trips_starting_hour_20, trips_starting_hour_21, trips_starting_hour_22, trips_starting_hour_23, trips_starting_hour_24_plus, route_desc, route_color, route_text_color, route_url, route_length_km, number_of_shapes, headway_gap_count, average_headway_minutes, minimum_headway_minutes, maximum_headway_minutes, zero_minute_gap_count, stop_threshold, Splitting_Reason, Analyzed_Trips, Distinct_Stop_Patterns, Pattern_Reliability_Pct, Directions_With_Multiple_Patterns, Total_Trips_In_Those_Directions, Maximum_Pattern_Count, Minimum_Pattern_Reliability, Maximum_Pattern_Reliability, Final_Recommendation
+FILE SIZE: 0.21 MB
+
+FILE: module6_model_inference_optimization\outputs\optimization_suggestions\all_city_route_splitting_summary.csv
+COLUMNS: city, Total_Candidates, Routes_With_Within_Direction_Variation, High_Priority, Medium_Priority, Low_Priority
+FILE SIZE: 0.00 MB
+
+FILE: module6_model_inference_optimization\outputs\optimization_suggestions\city_wise_frequency_recommendations.csv
+COLUMNS: city, Insufficient Headway Data, Long Headway - Review, Low Scheduled Frequency - Review, No Immediate Frequency Flag, No Scheduled Trips, Zero Average Headway - Review
+FILE SIZE: 0.00 MB
+
+FILE: module6_model_inference_optimization\outputs\optimization_suggestions\city_wise_frequency_review.csv
+COLUMNS: city, Insufficient Headway Data, Long Headway - Review, Low Scheduled Frequency - Review, No Scheduled Trips, Zero Average Headway - Review
+FILE SIZE: 0.00 MB
+
+FILE: module6_model_inference_optimization\outputs\optimization_suggestions\city_wise_frequency_summary.csv
+COLUMNS: city, Total_Scheduled_Trips, Busiest_Hour, Maximum_Hourly_Trips, Least_Busy_Hour, Minimum_Hourly_Trips
+FILE SIZE: 0.00 MB
+
+FILE: module6_model_inference_optimization\outputs\optimization_suggestions\city_wise_headway_analysis.csv
+COLUMNS: city, Total_Routes, Available_Headway, Missing_Headway, Average_Headway, Median_Headway, Minimum_Headway, Maximum_Headway
+FILE SIZE: 0.00 MB
+
+FILE: module6_model_inference_optimization\outputs\optimization_suggestions\city_wise_hourly_scheduled_trips.csv
+COLUMNS: city, trips_starting_hour_00, trips_starting_hour_01, trips_starting_hour_02, trips_starting_hour_03, trips_starting_hour_04, trips_starting_hour_05, trips_starting_hour_06, trips_starting_hour_07, trips_starting_hour_08, trips_starting_hour_09, trips_starting_hour_10, trips_starting_hour_11, trips_starting_hour_12, trips_starting_hour_13, trips_starting_hour_14, trips_starting_hour_15, trips_starting_hour_16, trips_starting_hour_17, trips_starting_hour_18, trips_starting_hour_19, trips_starting_hour_20, trips_starting_hour_21, trips_starting_hour_22, trips_starting_hour_23, trips_starting_hour_24_plus
+FILE SIZE: 0.00 MB
+
+FILE: module6_model_inference_optimization\outputs\optimization_suggestions\city_wise_route_splitting_candidate_summary.csv
+COLUMNS: city, Routes_Needing_Review, Direction_Groups
+FILE SIZE: 0.00 MB
+
+FILE: module6_model_inference_optimization\outputs\optimization_suggestions\consolidated_frequency_summary.csv
+COLUMNS: city, Insufficient Headway Data, Long Headway - Review, Low Scheduled Frequency - Review, No Immediate Frequency Flag, No Scheduled Trips, Zero Average Headway - Review
+FILE SIZE: 0.00 MB
+
+FILE: module6_model_inference_optimization\outputs\optimization_suggestions\consolidated_merging_summary.csv
+COLUMNS: city, Needs review - low pattern reliability, Partial or weak ordered match, Potential opposite-direction pair, Potential same-direction duplicate
+FILE SIZE: 0.00 MB
+
+FILE: module6_model_inference_optimization\outputs\optimization_suggestions\consolidated_optimization_recommendations.csv
+COLUMNS: city, route_id, Optimization_Type, Evidence, Recommendation
+FILE SIZE: 0.98 MB
+
+FILE: module6_model_inference_optimization\outputs\optimization_suggestions\consolidated_splitting_summary.csv
+COLUMNS: city, Route_Direction_Groups, Unique_Routes, Groups_With_Multiple_Patterns
+FILE SIZE: 0.00 MB
+
+FILE: module6_model_inference_optimization\outputs\optimization_suggestions\current_vs_simulated_network_comparison.csv
+COLUMNS: Metric, Original_Network, Simulated_Network, Difference
+FILE SIZE: 0.00 MB
+
+FILE: module6_model_inference_optimization\outputs\optimization_suggestions\extreme_headway_investigation.csv
+COLUMNS: city, route_id, route_short_name, route_long_name, route_type, trip_count, distinct_stops, first_departure, last_departure, weekday_service, weekend_service, agency_id, trips_starting_hour_00, trips_starting_hour_01, trips_starting_hour_02, trips_starting_hour_03, trips_starting_hour_04, trips_starting_hour_05, trips_starting_hour_06, trips_starting_hour_07, trips_starting_hour_08, trips_starting_hour_09, trips_starting_hour_10, trips_starting_hour_11, trips_starting_hour_12, trips_starting_hour_13, trips_starting_hour_14, trips_starting_hour_15, trips_starting_hour_16, trips_starting_hour_17, trips_starting_hour_18, trips_starting_hour_19, trips_starting_hour_20, trips_starting_hour_21, trips_starting_hour_22, trips_starting_hour_23, trips_starting_hour_24_plus, route_desc, route_color, route_text_color, route_url, route_length_km, number_of_shapes, headway_gap_count, average_headway_minutes, minimum_headway_minutes, maximum_headway_minutes, zero_minute_gap_count, Hourly_Trip_Total, Trip_Count_Match
+FILE SIZE: 0.45 MB
+
+FILE: module6_model_inference_optimization\outputs\optimization_suggestions\final_route_splitting_candidate_summary.csv
+COLUMNS: city, route_id, Directions_With_Multiple_Patterns, Total_Trips_In_Those_Directions, Maximum_Pattern_Count, Minimum_Pattern_Reliability, Maximum_Pattern_Reliability
+FILE SIZE: 0.00 MB
+
+FILE: module6_model_inference_optimization\outputs\optimization_suggestions\final_route_splitting_recommendations.csv
+COLUMNS: city, route_id, Directions_With_Multiple_Patterns, Total_Trips_In_Those_Directions, Maximum_Pattern_Count, Minimum_Pattern_Reliability, Maximum_Pattern_Reliability, Recommendation
+FILE SIZE: 0.00 MB
+
+FILE: module6_model_inference_optimization\outputs\optimization_suggestions\frequency_adjustment_candidates.csv
+COLUMNS: city, route_id, route_short_name, route_long_name, route_type, trip_count, distinct_stops, first_departure, last_departure, weekday_service, weekend_service, agency_id, trips_starting_hour_00, trips_starting_hour_01, trips_starting_hour_02, trips_starting_hour_03, trips_starting_hour_04, trips_starting_hour_05, trips_starting_hour_06, trips_starting_hour_07, trips_starting_hour_08, trips_starting_hour_09, trips_starting_hour_10, trips_starting_hour_11, trips_starting_hour_12, trips_starting_hour_13, trips_starting_hour_14, trips_starting_hour_15, trips_starting_hour_16, trips_starting_hour_17, trips_starting_hour_18, trips_starting_hour_19, trips_starting_hour_20, trips_starting_hour_21, trips_starting_hour_22, trips_starting_hour_23, trips_starting_hour_24_plus, route_desc, route_color, route_text_color, route_url, route_length_km, number_of_shapes, headway_gap_count, average_headway_minutes, minimum_headway_minutes, maximum_headway_minutes, zero_minute_gap_count, Hourly_Trip_Total, Trip_Count_Match, Frequency_Review_Status
+FILE SIZE: 1.61 MB
+
+FILE: module6_model_inference_optimization\outputs\optimization_suggestions\frequency_adjustment_recommendations.csv
+COLUMNS: city, route_id, trip_count, minimum_headway_minutes, average_headway_minutes, zero_minute_gap_count, Frequency_Review_Status, Zero_Minimum_Headway_Flag, Frequency_Recommendation
+FILE SIZE: 1.61 MB
+
+FILE: module6_model_inference_optimization\outputs\optimization_suggestions\hourly_trip_count_validation.csv
+COLUMNS: city, Total_Routes, Matching_Routes, Total_Trip_Count, Total_Hourly_Trips, Mismatching_Routes
+FILE SIZE: 0.00 MB
+
+FILE: module6_model_inference_optimization\outputs\optimization_suggestions\route_splitting_direction_shape_analysis.csv
+COLUMNS: city, route_id, Analyzed_Trips, Distinct_direction_id, Missing_direction_id, Distinct_shape_id, Missing_shape_id, Distinct_trip_headsign, Missing_trip_headsign, Distinct_service_id, Missing_service_id, Distinct_Stop_Patterns, Pattern_Reliability_Pct, distinct_stops, route_length_km
+FILE SIZE: 0.04 MB
+
+FILE: module6_model_inference_optimization\outputs\optimization_suggestions\route_splitting_preliminary_assessment.csv
+COLUMNS: city, route_id, Analyzed_Trips, Distinct_Stop_Patterns, Most_Common_Pattern_Trips, Pattern_Reliability_Pct, Minimum_Stops_Per_Trip, Maximum_Stops_Per_Trip, trip_count, distinct_stops, route_length_km, number_of_shapes, Distinct_direction_id, Distinct_shape_id, Distinct_trip_headsign, Distinct_service_id, Preliminary_Assessment
+FILE SIZE: 0.07 MB
+
+FILE: module6_model_inference_optimization\outputs\optimization_suggestions\route_splitting_sequence_analysis.csv
+COLUMNS: city, route_id, Analyzed_Trips, Distinct_Stop_Patterns, Most_Common_Pattern_Trips, Pattern_Reliability_Pct, Minimum_Stops_Per_Trip, Maximum_Stops_Per_Trip, trip_count, distinct_stops, route_length_km, number_of_shapes
+FILE SIZE: 0.03 MB
+
+FILE: module6_model_inference_optimization\outputs\optimization_suggestions\route_splitting_within_direction_analysis.csv
+COLUMNS: city, route_id, direction_id, Trips_In_Direction, Distinct_Stop_Patterns, Most_Common_Pattern_Trips, Pattern_Reliability_Pct, Distinct_Shapes, Distinct_Headsigns, distinct_stops, route_length_km
+FILE SIZE: 0.03 MB
+
+FILE: module6_model_inference_optimization\outputs\optimization_suggestions\simulated_optimized_network.csv
+COLUMNS: city, route_id, route_short_name, route_long_name, route_type, trip_count, distinct_stops, first_departure, last_departure, weekday_service, weekend_service, agency_id, trips_starting_hour_00, trips_starting_hour_01, trips_starting_hour_02, trips_starting_hour_03, trips_starting_hour_04, trips_starting_hour_05, trips_starting_hour_06, trips_starting_hour_07, trips_starting_hour_08, trips_starting_hour_09, trips_starting_hour_10, trips_starting_hour_11, trips_starting_hour_12, trips_starting_hour_13, trips_starting_hour_14, trips_starting_hour_15, trips_starting_hour_16, trips_starting_hour_17, trips_starting_hour_18, trips_starting_hour_19, trips_starting_hour_20, trips_starting_hour_21, trips_starting_hour_22, trips_starting_hour_23, trips_starting_hour_24_plus, route_desc, route_color, route_text_color, route_url, route_length_km, number_of_shapes, headway_gap_count, average_headway_minutes, minimum_headway_minutes, maximum_headway_minutes, zero_minute_gap_count, Merge_Review_Flag, Split_Review_Flag, Frequency_Review_Status, Scenario_Action
+FILE SIZE: 3.31 MB
+
+FILE: module6_model_inference_optimization\outputs\optimization_suggestions\zero_headway_investigation.csv
+COLUMNS: city, route_id, route_short_name, route_long_name, route_type, trip_count, distinct_stops, first_departure, last_departure, weekday_service, weekend_service, agency_id, trips_starting_hour_00, trips_starting_hour_01, trips_starting_hour_02, trips_starting_hour_03, trips_starting_hour_04, trips_starting_hour_05, trips_starting_hour_06, trips_starting_hour_07, trips_starting_hour_08, trips_starting_hour_09, trips_starting_hour_10, trips_starting_hour_11, trips_starting_hour_12, trips_starting_hour_13, trips_starting_hour_14, trips_starting_hour_15, trips_starting_hour_16, trips_starting_hour_17, trips_starting_hour_18, trips_starting_hour_19, trips_starting_hour_20, trips_starting_hour_21, trips_starting_hour_22, trips_starting_hour_23, trips_starting_hour_24_plus, route_desc, route_color, route_text_color, route_url, route_length_km, number_of_shapes, headway_gap_count, average_headway_minutes, minimum_headway_minutes, maximum_headway_minutes, zero_minute_gap_count, Hourly_Trip_Total, Trip_Count_Match
+FILE SIZE: 0.23 MB
+
+FILE: module6_model_inference_optimization\outputs\ordered_route_pair_assessment.csv
+COLUMNS: city, route_id_1, route_id_2, Route_1_Stop_Count, Route_2_Stop_Count, Common_Stop_Count, Direct_Ordered_Match_Count, Direct_Ordered_Coverage_Percent, Reverse_Ordered_Match_Count, Reverse_Ordered_Coverage_Percent, Stop_Set_Jaccard_Percent, Stronger_Order_Relationship, Route_1_Pattern_Reliability_Percent, Route_2_Pattern_Reliability_Percent, Minimum_Pattern_Reliability_Percent, Ordered_Pair_Assessment
+FILE SIZE: 0.01 MB
+
+FILE: module6_model_inference_optimization\outputs\ordered_stop_sequence_comparison.csv
+COLUMNS: city, route_id_1, route_id_2, Route_1_Stop_Count, Route_2_Stop_Count, Common_Stop_Count, Direct_Ordered_Match_Count, Direct_Ordered_Coverage_Percent, Reverse_Ordered_Match_Count, Reverse_Ordered_Coverage_Percent, Stop_Set_Jaccard_Percent, Stronger_Order_Relationship, Route_1_Pattern_Reliability_Percent, Route_2_Pattern_Reliability_Percent
+FILE SIZE: 0.01 MB
+
+FILE: module6_model_inference_optimization\outputs\predictions\cluster_distribution.csv
+COLUMNS: Cluster, Number_of_Routes
+FILE SIZE: 0.00 MB
+
+FILE: module6_model_inference_optimization\outputs\predictions\cluster_feature_profiles.csv
+COLUMNS: KMeans_Cluster, trip_count, distinct_stops, trips_starting_hour_00, trips_starting_hour_01, trips_starting_hour_02, trips_starting_hour_03, trips_starting_hour_04, trips_starting_hour_05, trips_starting_hour_06, trips_starting_hour_07, trips_starting_hour_08, trips_starting_hour_09, trips_starting_hour_10, trips_starting_hour_11, trips_starting_hour_12, trips_starting_hour_13, trips_starting_hour_14, trips_starting_hour_15, trips_starting_hour_16, trips_starting_hour_17, trips_starting_hour_18, trips_starting_hour_19, trips_starting_hour_20, trips_starting_hour_21, trips_starting_hour_22, trips_starting_hour_23, trips_starting_hour_24_plus, city_Bengaluru, city_Chennai, city_Delhi, city_Hyderabad, city_Kochi, city_Mumbai, city_Pune, route_type_1, route_type_2, route_type_3, route_type_4
+FILE SIZE: 0.00 MB
+
+FILE: module6_model_inference_optimization\outputs\predictions\cluster_profiles_original_scale.csv
+COLUMNS: KMeans_Cluster, trip_count, distinct_stops, trips_starting_hour_00, trips_starting_hour_01, trips_starting_hour_02, trips_starting_hour_03, trips_starting_hour_04, trips_starting_hour_05, trips_starting_hour_06, trips_starting_hour_07, trips_starting_hour_08, trips_starting_hour_09, trips_starting_hour_10, trips_starting_hour_11, trips_starting_hour_12, trips_starting_hour_13, trips_starting_hour_14, trips_starting_hour_15, trips_starting_hour_16, trips_starting_hour_17, trips_starting_hour_18, trips_starting_hour_19, trips_starting_hour_20, trips_starting_hour_21, trips_starting_hour_22, trips_starting_hour_23, trips_starting_hour_24_plus, city_Bengaluru, city_Chennai, city_Delhi, city_Hyderabad, city_Kochi, city_Mumbai, city_Pune, route_type_1, route_type_2, route_type_3, route_type_4
+FILE SIZE: 0.00 MB
+
+FILE: module6_model_inference_optimization\outputs\predictions\dbscan_existing_record_assignments.csv
+COLUMNS: trip_count, distinct_stops, trips_starting_hour_00, trips_starting_hour_01, trips_starting_hour_02, trips_starting_hour_03, trips_starting_hour_04, trips_starting_hour_05, trips_starting_hour_06, trips_starting_hour_07, trips_starting_hour_08, trips_starting_hour_09, trips_starting_hour_10, trips_starting_hour_11, trips_starting_hour_12, trips_starting_hour_13, trips_starting_hour_14, trips_starting_hour_15, trips_starting_hour_16, trips_starting_hour_17, trips_starting_hour_18, trips_starting_hour_19, trips_starting_hour_20, trips_starting_hour_21, trips_starting_hour_22, trips_starting_hour_23, trips_starting_hour_24_plus, city_Bengaluru, city_Chennai, city_Delhi, city_Hyderabad, city_Kochi, city_Mumbai, city_Pune, route_type_1, route_type_2, route_type_3, route_type_4, DBSCAN_Cluster, Is_Noise
+FILE SIZE: 8.35 MB
+
+FILE: module6_model_inference_optimization\outputs\predictions\dbscan_existing_record_cluster_distribution.csv
+COLUMNS: Cluster, Number_of_Routes
+FILE SIZE: 0.00 MB
+
+FILE: module6_model_inference_optimization\outputs\predictions\existing_record_inference_demo.csv
+COLUMNS: Record_Index, KMeans_Cluster, RandomForest_Prediction, XGBoost_Prediction, RF_XGB_Agree
+FILE SIZE: 0.25 MB
+
+FILE: module6_model_inference_optimization\outputs\predictions\initial_optimization_candidates.csv
+COLUMNS: Record_Index, city, route_id, route_short_name, route_long_name, route_type, trip_count, distinct_stops, first_departure, last_departure, weekday_service, weekend_service, agency_id, trips_starting_hour_00, trips_starting_hour_01, trips_starting_hour_02, trips_starting_hour_03, trips_starting_hour_04, trips_starting_hour_05, trips_starting_hour_06, trips_starting_hour_07, trips_starting_hour_08, trips_starting_hour_09, trips_starting_hour_10, trips_starting_hour_11, trips_starting_hour_12, trips_starting_hour_13, trips_starting_hour_14, trips_starting_hour_15, trips_starting_hour_16, trips_starting_hour_17, trips_starting_hour_18, trips_starting_hour_19, trips_starting_hour_20, trips_starting_hour_21, trips_starting_hour_22, trips_starting_hour_23, trips_starting_hour_24_plus, route_desc, route_color, route_text_color, route_url, route_length_km, number_of_shapes, headway_gap_count, average_headway_minutes, minimum_headway_minutes, maximum_headway_minutes, zero_minute_gap_count, KMeans_Cluster, RandomForest_Prediction, XGBoost_Prediction, RF_XGB_Agree, Low_Scheduled_Trips, Long_Average_Headway, Potential_Investigation_Candidate
+FILE SIZE: 0.00 MB
+
+FILE: module6_model_inference_optimization\outputs\predictions\long_headway_routes_by_city.csv
+COLUMNS: city, Number_of_Routes
+FILE SIZE: 0.00 MB
+
+FILE: module6_model_inference_optimization\outputs\predictions\low_trip_routes_by_city.csv
+COLUMNS: city, Number_of_Routes
+FILE SIZE: 0.00 MB
+
+FILE: module6_model_inference_optimization\outputs\predictions\prediction_agreement.csv
+COLUMNS: Comparison, Agreed_Records, Agreement_Percentage
+FILE SIZE: 0.00 MB
+
+FILE: module6_model_inference_optimization\outputs\predictions\route_investigation_candidates.csv
+COLUMNS: city, route_id, route_short_name, route_long_name, trip_count, distinct_stops, route_length_km, average_headway_minutes, KMeans_Cluster, Low_Scheduled_Trips, Long_Headway, Headway_Missing, Review_Reason
+FILE SIZE: 0.69 MB
+
+FILE: module6_model_inference_optimization\outputs\predictions\route_level_cluster_assignments.csv
+COLUMNS: trip_count, distinct_stops, trips_starting_hour_00, trips_starting_hour_01, trips_starting_hour_02, trips_starting_hour_03, trips_starting_hour_04, trips_starting_hour_05, trips_starting_hour_06, trips_starting_hour_07, trips_starting_hour_08, trips_starting_hour_09, trips_starting_hour_10, trips_starting_hour_11, trips_starting_hour_12, trips_starting_hour_13, trips_starting_hour_14, trips_starting_hour_15, trips_starting_hour_16, trips_starting_hour_17, trips_starting_hour_18, trips_starting_hour_19, trips_starting_hour_20, trips_starting_hour_21, trips_starting_hour_22, trips_starting_hour_23, trips_starting_hour_24_plus, city_Bengaluru, city_Chennai, city_Delhi, city_Hyderabad, city_Kochi, city_Mumbai, city_Pune, route_type_1, route_type_2, route_type_3, route_type_4, KMeans_Cluster, Record_Index
+FILE SIZE: 8.34 MB
+
+FILE: module6_model_inference_optimization\outputs\predictions\route_level_model_predictions.csv
+COLUMNS: Record_Index, city, route_id, route_short_name, route_long_name, route_type, trip_count, distinct_stops, first_departure, last_departure, weekday_service, weekend_service, agency_id, trips_starting_hour_00, trips_starting_hour_01, trips_starting_hour_02, trips_starting_hour_03, trips_starting_hour_04, trips_starting_hour_05, trips_starting_hour_06, trips_starting_hour_07, trips_starting_hour_08, trips_starting_hour_09, trips_starting_hour_10, trips_starting_hour_11, trips_starting_hour_12, trips_starting_hour_13, trips_starting_hour_14, trips_starting_hour_15, trips_starting_hour_16, trips_starting_hour_17, trips_starting_hour_18, trips_starting_hour_19, trips_starting_hour_20, trips_starting_hour_21, trips_starting_hour_22, trips_starting_hour_23, trips_starting_hour_24_plus, route_desc, route_color, route_text_color, route_url, route_length_km, number_of_shapes, headway_gap_count, average_headway_minutes, minimum_headway_minutes, maximum_headway_minutes, zero_minute_gap_count, KMeans_Cluster, RandomForest_Prediction, XGBoost_Prediction, RF_XGB_Agree
+FILE SIZE: 2.73 MB
+
+FILE: module6_model_inference_optimization\outputs\priority_route_overlap_analysis.csv
+COLUMNS: city, route_id_1, route_short_name_1, route_long_name_1, trip_count_1, distinct_stops_1, route_length_km_1, headway_1, cluster_1, route_id_2, route_short_name_2, route_long_name_2, trip_count_2, distinct_stops_2, route_length_km_2, headway_2, cluster_2, shared_stops, Shared_Stop_Coverage_Smaller_Route_Percent, Route_1_Needs_Investigation, Route_2_Needs_Investigation
+FILE SIZE: 171.37 MB
+
+FILE: module6_model_inference_optimization\outputs\representative_route_stop_patterns_summary.csv
+COLUMNS: city, route_id, Number_Of_Trips_Examined, Distinct_Stop_Patterns, Representative_Stop_Count, Trips_Using_Representative_Pattern, Representative_Pattern_Percentage
+FILE SIZE: 0.00 MB
+
+FILE: module6_model_inference_optimization\outputs\same_direction_route_pair_metadata_comparison.csv
+COLUMNS: city, route_id_1, route_id_2, Direct_Ordered_Coverage_Percent, Minimum_Pattern_Reliability_Percent, Route_1_Short_Name, Route_1_Long_Name, Route_1_Agency, Route_1_Type, Route_1_Scheduled_Trips, Route_1_Cluster, Route_2_Short_Name, Route_2_Long_Name, Route_2_Agency, Route_2_Type, Route_2_Scheduled_Trips, Route_2_Cluster, Scheduled_Trip_Difference, Same_Agency, Same_Route_Type, Same_KMeans_Cluster
+FILE SIZE: 0.00 MB
+
+FILE: module6_model_inference_optimization\outputs\same_direction_route_schedule_comparison.csv
+COLUMNS: city, route_id_1, route_id_2, Direct_Ordered_Coverage_Percent, Route_1_Trips_With_Stop_Times, Route_1_Distinct_Service_IDs, Route_1_First_Departure_Earliest, Route_1_First_Departure_Latest, Route_1_Last_Arrival_Earliest, Route_1_Last_Arrival_Latest, Route_1_Direction_IDs, Route_1_Distinct_Shape_IDs, Route_2_Trips_With_Stop_Times, Route_2_Distinct_Service_IDs, Route_2_First_Departure_Earliest, Route_2_First_Departure_Latest, Route_2_Last_Arrival_Earliest, Route_2_Last_Arrival_Latest, Route_2_Direction_IDs, Route_2_Distinct_Shape_IDs
+FILE SIZE: 0.00 MB
+
+FILE: module6_model_inference_optimization\outputs\selected_route_metadata_and_service.csv
+COLUMNS: route_id, agency_id, route_short_name, route_long_name, route_type, Scheduled_Trip_Count, Distinct_Service_IDs, city, KMeans_Cluster, XGBoost_Prediction
+FILE SIZE: 0.01 MB
+
+FILE: module6_model_inference_optimization\outputs\selected_stop_sequence_verification_pairs.csv
+COLUMNS: city, route_id_1, route_short_name_1, route_long_name_1, trip_count_1, distinct_stops_1, headway_1, route_id_2, route_short_name_2, route_long_name_2, trip_count_2, distinct_stops_2, headway_2, shared_stops, Shared_Stop_Coverage_Smaller_Route_Percent, Route_1_Needs_Investigation, Route_2_Needs_Investigation
+FILE SIZE: 0.01 MB
+
+FILE: module6_model_inference_optimization\outputs\strict_overlap_screening_summary.csv
+COLUMNS: Coverage_Threshold_Percent, Minimum_Shared_Stops, Total_Qualifying_Pairs, Both_Routes_Flagged, Only_One_Route_Flagged
+FILE SIZE: 0.00 MB
+
+FILE: module6_model_inference_optimization\reports\module6_file_audit.csv
+COLUMNS: Category, File, Status, Path
+FILE SIZE: 0.00 MB
+
+==========================================================================================
+MODULE: module7_dashboard
+==========================================================================================
+FOLDER FOUND
+
+FILE: module7_dashboard\app.ipynb
+NOTEBOOK FOUND
+
+FILE: module7_dashboard\app.py
+PYTHON FILE FOUND
+
+FILE: module7_dashboard\check_clustering_files.py
+PYTHON FILE FOUND
+
+FILE: module7_dashboard\check_csv.py
+PYTHON FILE FOUND
+
+==========================================================================================
+MODULE 7 FINAL FILE CHECK
+==========================================================================================
+app.py: FOUND
+requirements.txt: FOUND
+README.md: NOT FOUND
