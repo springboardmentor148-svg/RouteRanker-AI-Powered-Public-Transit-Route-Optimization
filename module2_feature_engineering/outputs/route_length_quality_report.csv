@@ -1,0 +1,5 @@
+city,rows_processed,valid_shapes,invalid_shape_rows,routes_with_length,status
+Bengaluru,2492304,7355,0,4416,OK
+Chennai,4231,13,0,28,OK
+Kochi,550480,933,0,473,OK
+Pune,256823,628,0,628,OK

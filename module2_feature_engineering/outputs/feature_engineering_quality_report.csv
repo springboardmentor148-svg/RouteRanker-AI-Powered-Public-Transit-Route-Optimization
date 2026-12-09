@@ -1,0 +1,8 @@
+city,routes_rows,trips_rows,stops_rows,calendar_rows,stop_times_rows,trips_with_unknown_route,stop_times_with_unknown_trip,stop_times_with_unknown_stop,invalid_trip_start_times
+Bengaluru,4434,57836,9960,1,1540686,0,0,0,0
+Chennai,5402,48435,6542,12,1389081,0,0,0,0
+Delhi,2964,78507,6342,1,3276092,0,0,0,0
+Hyderabad,142,142,54,4,2354,0,0,0,0
+Kochi,473,933,3258,1,46648,0,0,0,0
+Mumbai,935,99080,7506,1,2655026,0,0,0,0
+Pune,628,10128,6745,1,429302,0,0,0,0

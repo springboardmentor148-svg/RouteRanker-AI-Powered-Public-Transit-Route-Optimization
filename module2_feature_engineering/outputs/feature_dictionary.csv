@@ -1,0 +1,37 @@
+feature,data_type,meaning,source,calculation_method
+city,Categorical,City associated with the route,City folder / processing configuration,Assigned during city-wise processing
+route_id,Identifier,GTFS route identifier,routes.txt,Read directly; unique within a city when valid
+route_short_name,Categorical,Public-facing route number or name,routes.txt,Read directly
+route_long_name,Categorical,Long route description,routes.txt,Read directly
+route_type,Categorical code,GTFS transport mode code,routes.txt,Read directly; interpret using GTFS route-type definitions
+trip_count,Numeric count,Distinct scheduled trips per route,trips.txt joined by route_id,Count distinct trip_id for each route
+distinct_stops,Numeric count,Distinct stops served by a route,trips.txt and stop_times.txt joined by trip_id; stops.txt,Count distinct valid stop_id values associated with route trips
+first_departure,Time,Earliest recorded trip start time,stop_times.txt,Minimum valid departure time among trip starts
+last_departure,Time,Latest recorded trip start time,stop_times.txt,Maximum valid departure time among trip starts
+weekday_service,Binary/nullable,Whether associated services operate on weekdays,trips.txt and calendar.txt,Derive from linked service_id weekday flags; retain unknown values as missing
+weekend_service,Binary/nullable,Whether associated services operate on weekends,trips.txt and calendar.txt,Derive from linked service_id Saturday/Sunday flags; retain unknown values as missing
+trips_starting_hour_00,Numeric count,Scheduled trips starting during hour 00:00 to 00:59,stop_times.txt and trips.txt,Count distinct trip starts assigned to hour 00
+trips_starting_hour_01,Numeric count,Scheduled trips starting during hour 01:00 to 01:59,stop_times.txt and trips.txt,Count distinct trip starts assigned to hour 01
+trips_starting_hour_02,Numeric count,Scheduled trips starting during hour 02:00 to 02:59,stop_times.txt and trips.txt,Count distinct trip starts assigned to hour 02
+trips_starting_hour_03,Numeric count,Scheduled trips starting during hour 03:00 to 03:59,stop_times.txt and trips.txt,Count distinct trip starts assigned to hour 03
+trips_starting_hour_04,Numeric count,Scheduled trips starting during hour 04:00 to 04:59,stop_times.txt and trips.txt,Count distinct trip starts assigned to hour 04
+trips_starting_hour_05,Numeric count,Scheduled trips starting during hour 05:00 to 05:59,stop_times.txt and trips.txt,Count distinct trip starts assigned to hour 05
+trips_starting_hour_06,Numeric count,Scheduled trips starting during hour 06:00 to 06:59,stop_times.txt and trips.txt,Count distinct trip starts assigned to hour 06
+trips_starting_hour_07,Numeric count,Scheduled trips starting during hour 07:00 to 07:59,stop_times.txt and trips.txt,Count distinct trip starts assigned to hour 07
+trips_starting_hour_08,Numeric count,Scheduled trips starting during hour 08:00 to 08:59,stop_times.txt and trips.txt,Count distinct trip starts assigned to hour 08
+trips_starting_hour_09,Numeric count,Scheduled trips starting during hour 09:00 to 09:59,stop_times.txt and trips.txt,Count distinct trip starts assigned to hour 09
+trips_starting_hour_10,Numeric count,Scheduled trips starting during hour 10:00 to 10:59,stop_times.txt and trips.txt,Count distinct trip starts assigned to hour 10
+trips_starting_hour_11,Numeric count,Scheduled trips starting during hour 11:00 to 11:59,stop_times.txt and trips.txt,Count distinct trip starts assigned to hour 11
+trips_starting_hour_12,Numeric count,Scheduled trips starting during hour 12:00 to 12:59,stop_times.txt and trips.txt,Count distinct trip starts assigned to hour 12
+trips_starting_hour_13,Numeric count,Scheduled trips starting during hour 13:00 to 13:59,stop_times.txt and trips.txt,Count distinct trip starts assigned to hour 13
+trips_starting_hour_14,Numeric count,Scheduled trips starting during hour 14:00 to 14:59,stop_times.txt and trips.txt,Count distinct trip starts assigned to hour 14
+trips_starting_hour_15,Numeric count,Scheduled trips starting during hour 15:00 to 15:59,stop_times.txt and trips.txt,Count distinct trip starts assigned to hour 15
+trips_starting_hour_16,Numeric count,Scheduled trips starting during hour 16:00 to 16:59,stop_times.txt and trips.txt,Count distinct trip starts assigned to hour 16
+trips_starting_hour_17,Numeric count,Scheduled trips starting during hour 17:00 to 17:59,stop_times.txt and trips.txt,Count distinct trip starts assigned to hour 17
+trips_starting_hour_18,Numeric count,Scheduled trips starting during hour 18:00 to 18:59,stop_times.txt and trips.txt,Count distinct trip starts assigned to hour 18
+trips_starting_hour_19,Numeric count,Scheduled trips starting during hour 19:00 to 19:59,stop_times.txt and trips.txt,Count distinct trip starts assigned to hour 19
+trips_starting_hour_20,Numeric count,Scheduled trips starting during hour 20:00 to 20:59,stop_times.txt and trips.txt,Count distinct trip starts assigned to hour 20
+trips_starting_hour_21,Numeric count,Scheduled trips starting during hour 21:00 to 21:59,stop_times.txt and trips.txt,Count distinct trip starts assigned to hour 21
+trips_starting_hour_22,Numeric count,Scheduled trips starting during hour 22:00 to 22:59,stop_times.txt and trips.txt,Count distinct trip starts assigned to hour 22
+trips_starting_hour_23,Numeric count,Scheduled trips starting during hour 23:00 to 23:59,stop_times.txt and trips.txt,Count distinct trip starts assigned to hour 23
+trips_starting_hour_24_plus,Numeric count,Scheduled trips starting at or after 24:00:00,stop_times.txt and trips.txt,Count distinct trip starts whose GTFS time is at least 24:00:00

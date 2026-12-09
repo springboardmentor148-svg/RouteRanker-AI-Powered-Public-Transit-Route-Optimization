@@ -1,0 +1,8 @@
+city,all_route_records,routes_with_trips,routes_without_trips,routes_with_headway,headway_coverage_all_routes_pct,headway_coverage_routes_with_trips_pct
+Bengaluru,4434,4416,18,2512,56.65,56.88
+Chennai,5402,4725,677,3076,56.94,65.1
+Delhi,2964,2964,0,2890,97.5,97.5
+Hyderabad,142,142,0,0,0.0,0.0
+Kochi,473,473,0,13,2.75,2.75
+Mumbai,935,612,323,605,64.71,98.86
+Pune,628,628,0,618,98.41,98.41

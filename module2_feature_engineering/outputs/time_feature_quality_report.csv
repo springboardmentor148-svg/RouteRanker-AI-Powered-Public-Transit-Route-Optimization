@@ -1,0 +1,8 @@
+city,trips,valid_start_times,invalid_start_times,status
+Bengaluru,57836,57836,0,Processed
+Chennai,48435,48435,0,Processed
+Delhi,78507,78507,0,Processed
+Hyderabad,142,142,0,Processed
+Kochi,933,933,0,Processed
+Mumbai,99080,99080,0,Processed
+Pune,10128,10128,0,Processed

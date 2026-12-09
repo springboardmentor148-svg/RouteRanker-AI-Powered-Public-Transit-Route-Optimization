@@ -1,0 +1,8 @@
+city,trips_loaded,stop_time_rows,valid_departures,unmatched_trip_ids,missing_stop_ids,invalid_times,routes_with_headway_gaps,status
+Bengaluru,57836,1540686,1540686,0,0,0,2512,Processed
+Chennai,48435,1389081,1389081,0,0,0,3076,Processed
+Delhi,78507,3276092,3276092,0,0,0,2890,Processed
+Hyderabad,142,2354,2354,0,0,0,0,Processed
+Kochi,933,46648,46648,0,0,0,13,Processed
+Mumbai,99080,2655026,2655026,0,0,0,605,Processed
+Pune,10128,429302,429302,0,0,0,618,Processed

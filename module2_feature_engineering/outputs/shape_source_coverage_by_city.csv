@@ -1,0 +1,8 @@
+city,shapes_file_exists,trips_rows,shape_id_column_exists,trips_with_shape_id
+Bengaluru,True,57836,True,57836
+Chennai,True,48435,True,625
+Delhi,False,78515,True,0
+Hyderabad,False,142,False,0
+Kochi,True,933,True,933
+Mumbai,False,99080,False,0
+Pune,True,10128,True,10128

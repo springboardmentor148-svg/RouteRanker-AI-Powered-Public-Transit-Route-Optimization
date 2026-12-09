@@ -1,0 +1,8 @@
+city,source_routes_rows,unique_source_route_ids,source_trips_rows,source_routes_with_trips,feature_routes,zero_trip_feature_routes,zero_trip_routes_with_source_trips,feature_routes_missing_from_source,status
+Bengaluru,4434,4434,57836,4416,4434,18,0,0,Checked
+Chennai,5402,5402,48435,4725,5402,677,0,0,Checked
+Delhi,2964,2964,78515,2964,2964,0,0,0,Checked
+Hyderabad,142,142,142,142,142,0,0,0,Checked
+Kochi,473,473,933,473,473,0,0,0,Checked
+Mumbai,935,935,99080,612,935,323,0,0,Checked
+Pune,628,628,10128,628,628,0,0,0,Checked
