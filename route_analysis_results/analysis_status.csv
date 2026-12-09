@@ -1,0 +1,8 @@
+city,status,route_count,trip_count,stop_count,stop_time_rows,overlapping_route_pairs,departure_route_hour_rows
+Bengaluru,Analyzed,4434,57836,9960,1540686,1470405,21805
+Chennai,Analyzed,5402,48435,6542,1389081,1091618,22802
+Kochi,Analyzed,473,933,3258,46648,53602,473
+Hyderabad,Analyzed,142,142,54,2354,8750,142
+Delhi,Analyzed,2964,78507,6342,3276092,615207,29486
+Pune,Analyzed,628,10128,6745,429302,37160,4543
+Mumbai,Analyzed,935,99080,7506,2655026,16100,10575
